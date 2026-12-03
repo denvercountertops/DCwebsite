@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { SectionHeading } from "./section-heading"
 import { useQuote } from "./quote-context"
 import { CountertopSketch } from "./countertop-sketch"
+import { PricingAccordion } from "./pricing-accordion"
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
 
@@ -143,7 +144,7 @@ function Estimator() {
   )
 }
 
-export function Pricing() {
+export function Pricing({ expandable = false }: { expandable?: boolean }) {
   return (
     <section id="pricing" className="bg-stone-50 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -151,7 +152,7 @@ export function Pricing() {
           Four ways to work with us — from individual projects to special pricing for trade professionals with volume work.
         </SectionHeading>
 
-        <div className="mt-14 grid gap-x-4 gap-y-6 md:grid-cols-2 lg:grid-cols-4">
+        {expandable ? <PricingAccordion /> : <div className="mt-14 grid gap-x-4 gap-y-6 md:grid-cols-2 lg:grid-cols-4">
           {pricingPrograms.map((p, i) => (
             <article
               key={p.name}
@@ -193,7 +194,7 @@ export function Pricing() {
               </div>
             </article>
           ))}
-        </div>
+        </div>}
 
         <div className="mt-16 grid gap-10">
           <CountertopSketch />

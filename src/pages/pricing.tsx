@@ -2,7 +2,7 @@ import { Faq } from "@/components/site/faq"
 import { CtaBand, PageHero } from "@/components/site/hero"
 import { Pricing } from "@/components/site/pricing"
 
-export default function PricingPage() {
+export default function PricingPage({ expandable = false }: { expandable?: boolean }) {
   return (
     <>
       <PageHero
@@ -12,7 +12,7 @@ export default function PricingPage() {
         image="/images/gallery/kitchen-2.webp"
         position="50% 75%"
       />
-      <Pricing />
+      <Pricing expandable={expandable} />
       <Faq initialCategory="Pricing" className="bg-white" />
       <CtaBand />
     </>

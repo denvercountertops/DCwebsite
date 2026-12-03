@@ -1,7 +1,7 @@
 import { posts } from "./blog"
 import { cities } from "./cities"
 
-export type PageMeta ={ title: string; description: string; hero?: string }
+export type PageMeta ={ title: string; description: string; hero?: string; noindex?: boolean }
 
 export const pageMeta: Record<string, PageMeta> = {
   "/": {
@@ -63,6 +63,12 @@ export const pageMeta: Record<string, PageMeta> = {
     description:
       "Get a free countertop quote or visit our showroom at 2101 W College Ave, Englewood, CO. Call (720) 620-1189. Open Mon–Fri 8:30–5, Sat 9–1.",
   },
+}
+
+pageMeta["/pricing-preview"] = {
+  ...pageMeta["/pricing"],
+  title: "Pricing Layout Sample | Denver Countertops",
+  noindex: true,
 }
 
 pageMeta["/deals"] = {

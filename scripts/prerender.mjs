@@ -59,7 +59,7 @@ for (const path of routes) {
   const nested = path.split("/").length > 2
   const file = path === "/" ? "index.html" : nested ? `_pages${path}.html` : `${path.slice(1)}.html`
   mkdirSync(dirname(join(dist, file)), { recursive: true })
-  writeFileSync(join(dist, file), page(path, pageMeta[path], { indexable: true }))
+  writeFileSync(join(dist, file), page(path, pageMeta[path], { indexable: !pageMeta[path].noindex }))
   if (nested) rewrites.push(`${path}  /${file}  200`)
 }
 const redirectsFile = join(dist, "_redirects")
@@ -70,6 +70,7 @@ const today = new Date().toISOString().slice(0, 10)
 writeFileSync(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
+    .filter((p) => !pageMeta[p].noindex)
     .map((p) => `  <url><loc>${p === "/" ? `${site}/` : `${site}${p}`}</loc><lastmod>${today}</lastmod></url>`)
     .join("\n")}\n</urlset>\n`
 )
