@@ -227,6 +227,9 @@ export const slabs: {
   { name: "Calacatta Ocellio", type: "Quartz", thickness: "3cm", size: "106 × 37", regular: 750, sale: 400, available: 1, image: "/images/slabs/calacatta-ocellio.webp" },
 ]
 
+/** Standard Service price per sq ft. Used by the price card, estimator and sketch tool. */
+export const STANDARD_RATE = 42
+
 export const pricingPrograms = [
   {
     name: "Build Your Own",
@@ -250,7 +253,7 @@ export const pricingPrograms = [
   {
     name: "Standard Service",
     tag: "Most popular",
-    price: "$42",
+    price: `$${STANDARD_RATE}`,
     unit: "per sq ft, full service",
     featured: true,
     description:

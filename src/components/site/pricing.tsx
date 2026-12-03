@@ -3,10 +3,11 @@ import { Calculator, Check, Minus, Plus } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
-import { pricingPrograms } from "@/data/site"
+import { pricingPrograms, STANDARD_RATE } from "@/data/site"
 import { cn } from "@/lib/utils"
 import { SectionHeading } from "./section-heading"
 import { useQuote } from "./quote-context"
+import { CountertopSketch } from "./countertop-sketch"
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
 
@@ -42,7 +43,7 @@ function Estimator() {
 
   const total =
     program === "standard"
-      ? sqft * 42
+      ? sqft * STANDARD_RATE
       : sqft * (18 + 12) + 250 + sinks * 200 + vanities * 150 + cutouts * 150
 
   const summary =
@@ -70,7 +71,7 @@ function Estimator() {
                 program === p ? "bg-navy-800 text-white shadow" : "text-navy-900 hover:bg-white"
               )}
             >
-              {p === "standard" ? "Standard · $42/sf" : "Build Your Own"}
+              {p === "standard" ? `Standard · $${STANDARD_RATE}/sf` : "Build Your Own"}
             </button>
           ))}
         </div>
@@ -162,7 +163,7 @@ export function Pricing() {
             >
               <Badge
                 className={cn(
-                  "self-start rounded-sm px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.14em] uppercase",
+                  "h-auto max-w-full whitespace-normal self-start rounded-sm px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.14em] uppercase",
                   p.featured ? "bg-brand-red text-white" : "bg-navy-100 text-navy-800"
                 )}
               >
@@ -187,7 +188,8 @@ export function Pricing() {
           ))}
         </div>
 
-        <div className="mt-16">
+        <div className="mt-16 grid gap-10">
+          <CountertopSketch />
           <Estimator />
         </div>
       </div>

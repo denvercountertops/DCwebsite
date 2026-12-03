@@ -110,4 +110,5 @@ export const notFoundMeta: PageMeta = {
   description: "The page you're looking for couldn't be found.",
 }
 
-export const metaFor = (pathname: string) => pageMeta[pathname] ?? notFoundMeta
+// Some hosts add a trailing slash (/pricing/), so ignore it when looking up the page.
+export const metaFor = (pathname: string) => pageMeta[pathname.replace(/(.)\/+$/, "$1")] ?? notFoundMeta
