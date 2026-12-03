@@ -3,7 +3,7 @@ import { Calculator, Check, Minus, Plus } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
-import { pricingPrograms, STANDARD_RATE } from "@/data/site"
+import { business, pricingPrograms, STANDARD_RATE } from "@/data/site"
 import { cn } from "@/lib/utils"
 import { SectionHeading } from "./section-heading"
 import { useQuote } from "./quote-context"
@@ -148,42 +148,49 @@ export function Pricing() {
     <section id="pricing" className="bg-stone-50 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading eyebrow="Transparent pricing" title="A program for every project.">
-          Choose the level of service that fits your budget — all fabricated and installed by our own team.
+          Four ways to work with us — from individual projects to special pricing for trade professionals with volume work.
         </SectionHeading>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-x-4 gap-y-6 md:grid-cols-2 lg:grid-cols-4">
           {pricingPrograms.map((p, i) => (
             <article
               key={p.name}
               className={cn(
-                "reveal relative flex flex-col rounded-sm border p-8",
-                p.featured ? "border-navy-800 bg-navy-800 text-white shadow-2xl lg:-my-4 lg:py-12" : "border-stone-200 bg-white"
+                "reveal relative row-span-5 grid min-w-0 grid-rows-subgrid gap-y-0 rounded-sm border p-5 xl:p-6",
+                p.featured ? "border-navy-800 bg-navy-800 text-white" : "border-stone-200 bg-white"
               )}
               style={{ transitionDelay: `${i * 90}ms` }}
             >
-              <Badge
+              <div><Badge
                 className={cn(
                   "h-auto max-w-full whitespace-normal self-start rounded-sm px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.14em] uppercase",
                   p.featured ? "bg-brand-red text-white" : "bg-navy-100 text-navy-800"
                 )}
               >
                 {p.tag}
-              </Badge>
-              <h3 className={cn("mt-5 font-heading text-3xl", p.featured ? "text-white" : "text-navy-900")}>{p.name}</h3>
-              <p className="mt-4 flex items-baseline gap-2">
-                <span className={cn("font-heading text-6xl", p.featured ? "text-white" : "text-navy-800")}>{p.price}</span>
+              </Badge></div>
+              <h3 className={cn("mt-5 font-heading text-[1.75rem] leading-tight", p.featured ? "text-white" : "text-navy-900")}>{p.name}</h3>
+              <p className="mt-4 flex flex-col items-start gap-2">
+                <span className={cn("font-heading text-5xl", p.featured ? "text-white" : "text-navy-800")}>{p.price}</span>
                 <span className={cn("text-sm", p.featured ? "text-white/70" : "text-muted-foreground")}>{p.unit}</span>
               </p>
               <p className={cn("mt-4 text-sm leading-relaxed", p.featured ? "text-white/80" : "text-muted-foreground")}>
                 {p.description}
               </p>
-              <ul className={cn("mt-6 grid gap-2.5 border-t pt-6 text-sm", p.featured ? "border-white/15" : "border-stone-200")}>
+              <div className={cn("mt-6 flex flex-col border-t pt-6", p.featured ? "border-white/15" : "border-stone-200")}>
+              <ul className="grid gap-2.5 text-sm">
                 {p.features.map((f) => (
                   <li key={f} className="flex gap-2">
                     <Check className={cn("mt-0.5 size-4 shrink-0", p.featured ? "text-white" : "text-brand-red")} /> {f}
                   </li>
                 ))}
               </ul>
+              {p.contactLabel && (
+                <a href={business.phoneHref} className="mt-6 inline-flex min-h-11 items-center justify-center rounded-sm bg-brand-red px-3 py-3 text-center text-sm font-semibold text-white hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red">
+                  {p.contactLabel}
+                </a>
+              )}
+              </div>
             </article>
           ))}
         </div>

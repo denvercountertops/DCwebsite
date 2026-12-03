@@ -280,6 +280,22 @@ export const pricingPrograms = [
       "Fast, simple quotes",
     ],
   },
+  {
+    name: "Trade & Volume",
+    tag: "For industry professionals",
+    price: "Custom",
+    unit: "volume pricing",
+    description:
+      "Special pricing for contractors, designers, developers, and other fabricators with volume work. Tell us about your project scope and expected volume so we can discuss pricing for your business.",
+    features: [
+      "Contractors & remodelers",
+      "Designers & design firms",
+      "Developers & builders",
+      "Other fabrication shops",
+      "Special pricing for volume work",
+    ],
+    contactLabel: "Call for volume pricing",
+  },
 ]
 
 export const processSteps = [

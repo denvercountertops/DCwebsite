@@ -31,7 +31,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/pricing": {
     title: "Countertop Pricing | Denver Countertops",
     description:
-      "Transparent countertop pricing in Denver: Build Your Own from $18/sq ft, Standard full service at $42/sq ft, and the DC Value program. Try our ballpark estimator.",
+      "Compare four countertop pricing options: Build Your Own, Standard Service, DC Value, and special Trade & Volume pricing. Sketch your project for a labor estimate.",
     hero: "/images/gallery/kitchen-2.webp",
   },
   "/our-work": {

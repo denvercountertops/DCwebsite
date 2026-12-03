@@ -8,7 +8,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title="Honest, straightforward pricing."
-        intro="Three programs to fit any project and budget — plus a sketch tool that works out your square footage and ballparks your fabrication and installation cost."
+        intro="Four pricing options for homeowners and trade professionals — plus a sketch tool that works out your square footage and ballparks your fabrication and installation cost."
         image="/images/gallery/kitchen-2.webp"
         position="50% 75%"
       />
