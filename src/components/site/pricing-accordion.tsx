@@ -75,7 +75,8 @@ export function PricingAccordion() {
                     <div>
                       <p className="text-sm text-white/70">{program.tag}</p>
                       <p className="mt-3 font-heading text-5xl">{program.price}</p>
-                      <p className="mt-2 text-sm text-white/75">{program.unit}</p>
+                      {program.unit && <p className="mt-2 text-sm text-white/75">{program.unit}</p>}
+                      {program.priceDetail && <p className="mt-2 text-xs text-white/75">{program.priceDetail}</p>}
                     </div>
                     <p className="text-base leading-relaxed text-white/85">{program.description}</p>
                     <div>

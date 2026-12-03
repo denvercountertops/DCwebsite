@@ -3,7 +3,9 @@ import { flushSync } from "react-dom"
 import { Check, Pencil, RotateCw, Ruler, Trash2, Undo2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { STANDARD_RATE } from "@/data/site"
+import { calculateEstimate, estimateSummary, ESTIMATE_DISCLAIMER, programName } from "@/lib/estimate"
+import { trackEvent, trackSketchStarted } from "@/lib/analytics"
+import { ProgramSelector, AddOnOptions, EstimateBreakdown, useEstimate } from "./estimate-options"
 import {
   canvasSize,
   coveredArea,
@@ -390,6 +392,7 @@ type Gesture =
 
 export function CountertopSketch() {
   const { openQuote } = useQuote()
+  const { program, quantities } = useEstimate()
   const [pieces, setPieces] = useState<Piece[]>([])
   const [history, setHistory] = useState<Piece[][]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -443,7 +446,7 @@ export function CountertopSketch() {
   // Adds the rounded amounts, so the numbers customers see always add up.
   const sqft = Math.round((counterSqft + splashSqft) * 10) / 10
   const sharedSplashSqIn = runs.reduce((sum, r) => sum + (r.end - r.start) * r.height, 0) - splashSqIn
-  const total = sqft * STANDARD_RATE
+  const { total } = calculateEstimate(sqft, program, quantities)
   const shared = overlaps(pieces)
   const selected = pieces.find((p) => p.id === selectedId)
   const dimensions = placeDimensions(pieces, px(LABEL_ROOM), px(48))
@@ -464,6 +467,7 @@ export function CountertopSketch() {
   }
 
   function addShape(rects: Rect[]) {
+    trackSketchStarted()
     if (pieces.length + rects.length > MAX_PIECES) {
       setNotice(`This sketch can hold up to ${MAX_PIECES} pieces.`)
       return
@@ -542,6 +546,7 @@ export function CountertopSketch() {
         startY: snapEdge(point.y, yEdges(), 3),
       }
     }
+    trackSketchStarted()
     setNotice("")
     setHeldSize(size)
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -647,6 +652,7 @@ export function CountertopSketch() {
   }
 
   function startEdit(id: string) {
+    trackSketchStarted()
     setSelectedId(id)
     edit.current = { before: pieces, recorded: false }
   }
@@ -687,6 +693,7 @@ export function CountertopSketch() {
   }
 
   function requestQuote() {
+    trackEvent("exact_price_clicked", { tool: "sketch", program })
     const list = pieces
       .map((p) => {
         const splashes = SIDES.flatMap((side) => {
@@ -710,7 +717,7 @@ export function CountertopSketch() {
         : "")
     openQuote({
       title: "Get my exact price",
-      message: `Countertop sketch (across x down): ${list}.${corner} Total: ${sqft.toFixed(1)} sq ft. Standard Service estimate at $${STANDARD_RATE}/sq ft: ${usd(total)}, material not included.`,
+      message: `Countertop sketch (across x down): ${list}.${corner} ${estimateSummary(sqft, program, quantities)}`,
     })
   }
 
@@ -724,6 +731,8 @@ export function CountertopSketch() {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Start with a shape or draw your own, then drag the edges or type your sizes. Add a backsplash if you want one, and we'll work out the square footage.
         </p>
+
+        <ProgramSelector tool="sketch" />
 
         <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Add a shape">
           {SHAPES.map((s) => (
@@ -804,7 +813,7 @@ export function CountertopSketch() {
                   aria-pressed={active}
                   aria-label={`Countertop, ${formatInches(p.w)} by ${formatInches(p.h)} inches. Arrow keys move it.`}
                   onKeyDown={(e) => onPieceKey(e, p)}
-                  onFocus={() => setSelectedId(p.id)}
+                  onFocus={() => { trackSketchStarted(); setSelectedId(p.id) }}
                   className={cn("outline-none", drawMode ? "cursor-crosshair" : "cursor-move")}
                   style={{ touchAction: "none" }}
                 >
@@ -1047,6 +1056,7 @@ export function CountertopSketch() {
             </p>
           </div>
         )}
+        <AddOnOptions tool="sketch" />
       </div>
 
       <div className="bg-navy-900 p-6 text-white sm:p-10">
@@ -1076,22 +1086,15 @@ export function CountertopSketch() {
             )}
 
             <div className="mt-8 border-t border-white/20 pt-6">
-              <p className="eyebrow text-white/70">Standard Service estimate</p>
+              <p className="eyebrow text-white/70">{programName(program)} estimate</p>
               <p className="mt-3 font-heading text-5xl tabular-nums">{usd(total)}</p>
-              <p className="mt-2 text-sm text-white/75 tabular-nums">
-                {sqft.toFixed(1)} sq ft × ${STANDARD_RATE} per sq ft
-              </p>
+              <EstimateBreakdown sqft={sqft} />
             </div>
           </div>
 
           <div className="flex flex-col gap-4">
             <p className="text-xs leading-relaxed text-white/75">
-              This is a ballpark for the labor portion, which covers fabrication and installation. Sink, cooktop and
-              outlet openings aren't subtracted. Edge upgrades, removal and final measurements can change your price.
-            </p>
-            <p className="text-xs leading-relaxed text-white/75">
-              This tool is meant to help you get an idea of what your countertops may cost. It doesn't necessarily
-              reflect accurate pricing. Final pricing will be calculated after your countertop details are finalized.
+              {ESTIMATE_DISCLAIMER}
             </p>
             <Button
               disabled={!pieces.length}

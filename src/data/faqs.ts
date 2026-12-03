@@ -260,7 +260,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
       },
       {
         "q": "What's the difference between your pricing programs?",
-        "a": "Build Your Own (BYO) lets you pick individual services à la carte starting at $18/sq ft; DC Value uses a curated set of 10 popular in-stock colors for straightforward, budget-friendly pricing; Standard is full-service with any supplier's material, starting at $42/sq ft. Trade & Volume offers special pricing for contractors, designers, developers, and other fabricators with volume work. Contact us to discuss your project scope and expected volume."
+        "a": "Build Your Own (BYO) lets you pick individual services à la carte starting at $18/sq ft for fabrication, plus $12/sq ft installation and a $250 template appointment. Free on-site template is included with Standard Service only; DC Value uses a curated set of 10 popular in-stock colors for straightforward, budget-friendly pricing; Standard is full-service with any supplier's material, starting at $42/sq ft. Trade & Volume offers special pricing for contractors, designers, developers, and other fabricators with volume work. Contact us to discuss your project scope and expected volume."
       },
       {
         "q": "Is the material included in your pricing?",

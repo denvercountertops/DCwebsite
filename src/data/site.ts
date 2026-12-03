@@ -234,8 +234,9 @@ export const pricingPrograms = [
   {
     name: "Build Your Own",
     tag: "Most flexible",
-    price: "$18",
-    unit: "per sq ft, starting",
+    price: "Starting at $18/sq ft.",
+    unit: "",
+    priceDetail: "$18/sq ft fabrication + $12/sq ft installation.",
     description:
       "Pick from our full list of services — Standard or Premium — and design your project your way, whether it's a kitchen, bathroom, or anything else. Works with early payment at the start of the project.",
     features: [
@@ -243,11 +244,11 @@ export const pricingPrograms = [
       "$12 / sq ft installation",
       "$250 template appointment",
       "$200 undermount sink fabrication",
-      "$200 vein matching per slab",
-      "$150 cutout (sink / cooktop)",
+      "$200 vein matching (per slab)",
+      "$150 cutout (sink or cooktop, each)",
       "$150 vanity sink fabrication",
       "$80 sink attachment",
-      "Removal — price varies",
+      "Removal — price varies, quoted after visit",
     ],
   },
   {
@@ -262,7 +263,7 @@ export const pricingPrograms = [
       "Any supplier's material",
       "Basic edges included",
       "Cutouts & faucet holes included",
-      "Template through installation",
+      "Free on-site template included with Standard Service",
       "Material priced separately",
     ],
   },

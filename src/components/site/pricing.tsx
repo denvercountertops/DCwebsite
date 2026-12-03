@@ -1,56 +1,23 @@
 import { useState } from "react"
-import { Calculator, Check, Minus, Plus } from "lucide-react"
+import { Calculator, Check } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
-import { business, pricingPrograms, STANDARD_RATE } from "@/data/site"
+import { business, pricingPrograms } from "@/data/site"
 import { cn } from "@/lib/utils"
 import { SectionHeading } from "./section-heading"
 import { useQuote } from "./quote-context"
 import { CountertopSketch } from "./countertop-sketch"
 import { PricingAccordion } from "./pricing-accordion"
-
-const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
-
-type Program = "standard" | "byo"
-
-function Counter({ label, hint, value, onChange }: { label: string; hint: string; value: number; onChange: (n: number) => void }) {
-  return (
-    <div className="flex items-center justify-between gap-4 py-3">
-      <div>
-        <p className="text-sm font-medium text-navy-900">{label}</p>
-        <p className="text-xs text-muted-foreground">{hint}</p>
-      </div>
-      <div className="flex items-center gap-1 rounded-sm border border-stone-200 bg-white">
-        <Button variant="ghost" size="icon" aria-label={`Fewer ${label}`} onClick={() => onChange(Math.max(0, value - 1))}>
-          <Minus />
-        </Button>
-        <span className="w-6 text-center text-sm font-semibold tabular-nums" aria-live="polite">{value}</span>
-        <Button variant="ghost" size="icon" aria-label={`More ${label}`} onClick={() => onChange(Math.min(6, value + 1))}>
-          <Plus />
-        </Button>
-      </div>
-    </div>
-  )
-}
+import { EstimateProvider, ProgramSelector, AddOnOptions, EstimateBreakdown, useEstimate } from "./estimate-options"
+import { calculateEstimate, estimateSummary, ESTIMATE_DISCLAIMER, usd } from "@/lib/estimate"
+import { trackEvent } from "@/lib/analytics"
 
 function Estimator() {
   const { openQuote } = useQuote()
-  const [program, setProgram] = useState<Program>("standard")
+  const { program, quantities } = useEstimate()
   const [sqft, setSqft] = useState(45)
-  const [sinks, setSinks] = useState(1)
-  const [vanities, setVanities] = useState(0)
-  const [cutouts, setCutouts] = useState(0)
-
-  const total =
-    program === "standard"
-      ? sqft * STANDARD_RATE
-      : sqft * (18 + 12) + 250 + sinks * 200 + vanities * 150 + cutouts * 150
-
-  const summary =
-    program === "standard"
-      ? `Standard Service, about ${sqft} sq ft`
-      : `Build Your Own, about ${sqft} sq ft, ${sinks} undermount sink(s), ${vanities} vanity sink(s), ${cutouts} extra cutout(s)`
+  const { total } = calculateEstimate(sqft, program, quantities)
 
   return (
     <div className="reveal grid overflow-hidden rounded-sm border border-stone-200 bg-white lg:grid-cols-[1.2fr_1fr]">
@@ -60,22 +27,7 @@ function Estimator() {
         </p>
         <h3 className="mt-3 font-heading text-3xl text-navy-900">Estimate your labor cost in seconds.</h3>
 
-        <div className="mt-8 grid grid-cols-2 gap-2 rounded-sm bg-stone-100 p-1" role="radiogroup" aria-label="Program">
-          {(["standard", "byo"] as const).map((p) => (
-            <button
-              key={p}
-              role="radio"
-              aria-checked={program === p}
-              onClick={() => setProgram(p)}
-              className={cn(
-                "h-11 rounded-[3px] text-xs font-semibold tracking-wider uppercase transition-colors",
-                program === p ? "bg-navy-800 text-white shadow" : "text-navy-900 hover:bg-white"
-              )}
-            >
-              {p === "standard" ? `Standard · $${STANDARD_RATE}/sf` : "Build Your Own"}
-            </button>
-          ))}
-        </div>
+        <ProgramSelector tool="ballpark" />
 
         <div className="mt-8">
           <div className="flex items-baseline justify-between">
@@ -97,24 +49,19 @@ function Estimator() {
           </p>
         </div>
 
-        {program === "byo" && (
-          <div className="mt-6 divide-y divide-stone-200 border-y border-stone-200 animate-in fade-in slide-in-from-top-2">
-            <Counter label="Undermount sinks" hint="$200 each" value={sinks} onChange={setSinks} />
-            <Counter label="Vanity sinks" hint="$150 each" value={vanities} onChange={setVanities} />
-            <Counter label="Cooktop / extra cutouts" hint="$150 each" value={cutouts} onChange={setCutouts} />
-          </div>
-        )}
+        <AddOnOptions tool="ballpark" />
       </div>
 
       <div className="flex flex-col justify-between gap-8 bg-navy-900 p-6 text-white sm:p-10">
         <div>
           <p className="eyebrow text-white/60">Estimated fabrication &amp; installation</p>
           <p className="mt-3 font-heading text-6xl tabular-nums md:text-7xl">{usd(total)}</p>
+          <EstimateBreakdown sqft={sqft} />
           <ul className="mt-6 grid gap-2 text-sm text-white/75">
             {program === "standard" ? (
               <>
                 <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> Basic edges, cutouts &amp; faucet holes included</li>
-                <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> Template through installation</li>
+                <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> Free on-site template included with Standard Service</li>
               </>
             ) : (
               <>
@@ -127,13 +74,13 @@ function Estimator() {
         </div>
         <div className="flex flex-col gap-4">
           <p className="text-xs leading-relaxed text-white/55">
-            Ballpark only — material is priced separately, and edge upgrades, removal and final measurements will
-            change your price. Your exact quote is confirmed after a free on-site template.
+            {ESTIMATE_DISCLAIMER}
           </p>
           <Button
-            onClick={() =>
-              openQuote({ title: "Get my exact price", message: `Estimator: ${summary} — ballpark ${usd(total)} labor.` })
-            }
+            onClick={() => {
+              trackEvent("exact_price_clicked", { tool: "ballpark", program })
+              openQuote({ title: "Get my exact price", message: `Estimator: ${estimateSummary(sqft, program, quantities)}` })
+            }}
             className="h-12 rounded-sm bg-brand-red text-xs font-semibold tracking-[0.2em] uppercase hover:bg-brand-red-dark"
           >
             Get my exact price
@@ -146,6 +93,7 @@ function Estimator() {
 
 export function Pricing({ expandable = false }: { expandable?: boolean }) {
   return (
+    <EstimateProvider>
     <section id="pricing" className="bg-stone-50 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading eyebrow="Transparent pricing" title="A program for every project.">
@@ -173,7 +121,8 @@ export function Pricing({ expandable = false }: { expandable?: boolean }) {
               <h3 className={cn("mt-5 font-heading text-[1.75rem] leading-tight", p.featured ? "text-white" : "text-navy-900")}>{p.name}</h3>
               <p className="mt-4 flex flex-col items-start gap-2">
                 <span className={cn("font-heading text-5xl", p.featured ? "text-white" : "text-navy-800")}>{p.price}</span>
-                <span className={cn("text-sm", p.featured ? "text-white/70" : "text-muted-foreground")}>{p.unit}</span>
+                {p.unit && <span className={cn("text-sm", p.featured ? "text-white/70" : "text-muted-foreground")}>{p.unit}</span>}
+                {p.priceDetail && <span className={cn("text-xs", p.featured ? "text-white/70" : "text-muted-foreground")}>{p.priceDetail}</span>}
               </p>
               <p className={cn("mt-4 text-sm leading-relaxed", p.featured ? "text-white/80" : "text-muted-foreground")}>
                 {p.description}
@@ -202,5 +151,6 @@ export function Pricing({ expandable = false }: { expandable?: boolean }) {
         </div>
       </div>
     </section>
+    </EstimateProvider>
   )
 }
