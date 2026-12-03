@@ -242,7 +242,7 @@ export const pricingPrograms = [
     features: [
       "$18 / sq ft fabrication",
       "$12 / sq ft installation",
-      "$250 template appointment",
+      "$250 template appointment (optional)",
       "$200 undermount sink fabrication",
       "$200 vein matching (per slab)",
       "$150 cutout (sink or cooktop, each)",

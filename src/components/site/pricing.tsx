@@ -9,15 +9,15 @@ import { SectionHeading } from "./section-heading"
 import { useQuote } from "./quote-context"
 import { CountertopSketch } from "./countertop-sketch"
 import { PricingAccordion } from "./pricing-accordion"
-import { EstimateProvider, ProgramSelector, AddOnOptions, EstimateBreakdown, useEstimate } from "./estimate-options"
-import { calculateEstimate, estimateSummary, ESTIMATE_DISCLAIMER, usd } from "@/lib/estimate"
+import { EstimateProvider, ProgramSelector, AddOnOptions, EstimateBreakdown, EstimateNotes, useEstimate } from "./estimate-options"
+import { calculateEstimate, estimateSummary, estimateDisclaimer, usd } from "@/lib/estimate"
 import { trackEvent } from "@/lib/analytics"
 
 function Estimator() {
   const { openQuote } = useQuote()
-  const { program, quantities } = useEstimate()
+  const { program, quantities, includeTemplate } = useEstimate()
   const [sqft, setSqft] = useState(45)
-  const { total } = calculateEstimate(sqft, program, quantities)
+  const { total } = calculateEstimate(sqft, program, quantities, includeTemplate)
 
   return (
     <div className="reveal grid overflow-hidden rounded-sm border border-stone-200 bg-white lg:grid-cols-[1.2fr_1fr]">
@@ -66,7 +66,7 @@ function Estimator() {
             ) : (
               <>
                 <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> $18/sf fabrication + $12/sf installation</li>
-                <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> Includes $250 template appointment</li>
+                <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> {includeTemplate ? "Includes selected $250 template appointment" : "Template declined — customer supplies dimensions"}</li>
                 <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> Paid at the start of the project</li>
               </>
             )}
@@ -74,12 +74,13 @@ function Estimator() {
         </div>
         <div className="flex flex-col gap-4">
           <p className="text-xs leading-relaxed text-white/55">
-            {ESTIMATE_DISCLAIMER}
+            {estimateDisclaimer(program, includeTemplate)}
           </p>
+          <EstimateNotes className="text-xs leading-relaxed text-white/55" />
           <Button
             onClick={() => {
               trackEvent("exact_price_clicked", { tool: "ballpark", program })
-              openQuote({ title: "Get my exact price", message: `Estimator: ${estimateSummary(sqft, program, quantities)}` })
+              openQuote({ title: "Get my exact price", message: `Estimator: ${estimateSummary(sqft, program, quantities, includeTemplate)}` })
             }}
             className="h-12 rounded-sm bg-brand-red text-xs font-semibold tracking-[0.2em] uppercase hover:bg-brand-red-dark"
           >

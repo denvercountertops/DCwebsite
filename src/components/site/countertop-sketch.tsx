@@ -3,9 +3,9 @@ import { flushSync } from "react-dom"
 import { Check, Pencil, RotateCw, Ruler, Trash2, Undo2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { calculateEstimate, estimateSummary, ESTIMATE_DISCLAIMER, programName } from "@/lib/estimate"
+import { calculateEstimate, estimateSummary, estimateDisclaimer, programName } from "@/lib/estimate"
 import { trackEvent, trackSketchStarted } from "@/lib/analytics"
-import { ProgramSelector, AddOnOptions, EstimateBreakdown, useEstimate } from "./estimate-options"
+import { ProgramSelector, AddOnOptions, EstimateBreakdown, EstimateNotes, useEstimate } from "./estimate-options"
 import {
   canvasSize,
   coveredArea,
@@ -392,7 +392,7 @@ type Gesture =
 
 export function CountertopSketch() {
   const { openQuote } = useQuote()
-  const { program, quantities } = useEstimate()
+  const { program, quantities, includeTemplate } = useEstimate()
   const [pieces, setPieces] = useState<Piece[]>([])
   const [history, setHistory] = useState<Piece[][]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -446,7 +446,7 @@ export function CountertopSketch() {
   // Adds the rounded amounts, so the numbers customers see always add up.
   const sqft = Math.round((counterSqft + splashSqft) * 10) / 10
   const sharedSplashSqIn = runs.reduce((sum, r) => sum + (r.end - r.start) * r.height, 0) - splashSqIn
-  const { total } = calculateEstimate(sqft, program, quantities)
+  const { total } = calculateEstimate(sqft, program, quantities, includeTemplate)
   const shared = overlaps(pieces)
   const selected = pieces.find((p) => p.id === selectedId)
   const dimensions = placeDimensions(pieces, px(LABEL_ROOM), px(48))
@@ -717,7 +717,7 @@ export function CountertopSketch() {
         : "")
     openQuote({
       title: "Get my exact price",
-      message: `Countertop sketch (across x down): ${list}.${corner} ${estimateSummary(sqft, program, quantities)}`,
+      message: `Countertop sketch (across x down): ${list}.${corner} ${estimateSummary(sqft, program, quantities, includeTemplate)}`,
     })
   }
 
@@ -1094,8 +1094,9 @@ export function CountertopSketch() {
 
           <div className="flex flex-col gap-4">
             <p className="text-xs leading-relaxed text-white/75">
-              {ESTIMATE_DISCLAIMER}
+              {estimateDisclaimer(program, includeTemplate)}
             </p>
+            <EstimateNotes className="text-xs leading-relaxed text-white/75" />
             <Button
               disabled={!pieces.length}
               onClick={requestQuote}

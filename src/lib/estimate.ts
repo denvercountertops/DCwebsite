@@ -3,6 +3,8 @@ import { STANDARD_RATE } from "../data/site.ts"
 export type EstimateProgram = "standard" | "byo"
 export const BYO_RATE = 18 + 12
 export const TEMPLATE_FEE = 250
+export const MATERIAL_PRICE_NOTE = "Material is separate from this labor estimate. Material cost can range from $0 when you supply your own material or receive it through a promotion, up to the full price of your selected slab. Remnant and slab prices vary with your selection."
+export const CUSTOMER_DIMENSIONS_NOTE = "If you decline the template appointment and supply your own dimensions, you are responsible for any measurement mistakes and the cost of resulting modifications or remakes."
 export const ESTIMATE_DISCLAIMER = "This is a ballpark for the labor portion only (fabrication and installation), for informational purposes. Material is not included. You're welcome to add the material of your choice, and material prices vary depending on the type of stone. Your exact price is confirmed after your template appointment."
 
 export const ADD_ONS = [
@@ -18,11 +20,17 @@ export const EMPTY_ADD_ONS: AddOnQuantities = { undermount: 0, veinMatching: 0, 
 export const programName = (program: EstimateProgram) => program === "standard" ? "Standard Service" : "Build Your Own"
 export const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
 
-export function calculateEstimate(sqft: number, program: EstimateProgram, quantities: AddOnQuantities) {
+export function estimateDisclaimer(program: EstimateProgram, includeTemplate: boolean) {
+  return program === "byo" && !includeTemplate
+    ? ESTIMATE_DISCLAIMER.replace("after your template appointment", "after your supplied dimensions and project details are reviewed")
+    : ESTIMATE_DISCLAIMER
+}
+
+export function calculateEstimate(sqft: number, program: EstimateProgram, quantities: AddOnQuantities, includeTemplate = true) {
   const rate = program === "standard" ? STANDARD_RATE : BYO_RATE
   const labor = Math.round(sqft * rate)
   const extras = program === "byo" ? [
-    { label: "Template appointment (required)", amount: TEMPLATE_FEE },
+    ...(includeTemplate ? [{ label: "Template appointment", amount: TEMPLATE_FEE }] : []),
     ...ADD_ONS.filter((item) => quantities[item.id] > 0).map((item) => ({
       label: `${item.label}: ${quantities[item.id]} × ${usd(item.price)}`,
       amount: quantities[item.id] * item.price,
@@ -31,7 +39,7 @@ export function calculateEstimate(sqft: number, program: EstimateProgram, quanti
   return { rate, labor, extras, total: labor + extras.reduce((sum, item) => sum + item.amount, 0) }
 }
 
-export function estimateSummary(sqft: number, program: EstimateProgram, quantities: AddOnQuantities) {
-  const estimate = calculateEstimate(sqft, program, quantities)
-  return `${programName(program)}: ${sqft} sq ft × ${usd(estimate.rate)} = ${usd(estimate.labor)}${estimate.extras.map((item) => `; ${item.label}: ${usd(item.amount)}`).join("")}; total ${usd(estimate.total)} labor. Material not included.${program === "byo" ? " Removal of old countertops: priced after visit, not included in total." : ""}`
+export function estimateSummary(sqft: number, program: EstimateProgram, quantities: AddOnQuantities, includeTemplate = true) {
+  const estimate = calculateEstimate(sqft, program, quantities, includeTemplate)
+  return `${programName(program)}: ${sqft} sq ft × ${usd(estimate.rate)} = ${usd(estimate.labor)}${estimate.extras.map((item) => `; ${item.label}: ${usd(item.amount)}`).join("")}; total ${usd(estimate.total)} labor. Material not included.${program === "byo" && !includeTemplate ? ` Template appointment declined; customer will supply dimensions. ${CUSTOMER_DIMENSIONS_NOTE}` : ""}${program === "byo" ? " Removal of old countertops: priced after visit, not included in total." : ""}`
 }
