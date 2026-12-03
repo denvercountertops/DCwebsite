@@ -17,7 +17,7 @@ export function Intro() {
         <div className="reveal flex flex-col gap-5 text-base leading-relaxed text-muted-foreground md:text-lg">
           <p>
             We know that choosing the right stone and pattern for your countertops is immensely important — and
-            stressful. With over 20 years of experience, we know how to get your project done while making the process
+            stressful. With nearly 20 years of experience, we know how to get your project done while making the process
             an enjoyable and relaxed one.
           </p>
           <p>

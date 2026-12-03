@@ -27,7 +27,7 @@ export function CountertopRooms() {
             />
           </div>
           <div className="absolute -right-3 -bottom-6 hidden max-w-[15rem] bg-navy-900 p-6 text-white shadow-xl sm:block lg:-right-8">
-            <p className="font-heading text-4xl">2002</p>
+            <p className="font-heading text-4xl">2008</p>
             <p className="mt-1 text-sm text-white/75">Fabricating and installing countertops across Colorado.</p>
           </div>
         </div>

@@ -89,7 +89,7 @@ export function Footer() {
           <div className="flex flex-col gap-5">
             <img src="/images/logo.png" alt="Denver Countertops" width={499} height={226} loading="lazy" className="h-16 w-auto self-start" />
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Custom granite, quartz and quartzite countertops — laser templated, fabricated and installed in-house since 2002. Member, Natural Stone Institute.
+              Custom granite, quartz and quartzite countertops — laser templated, fabricated and installed in-house since 2008. Member, Natural Stone Institute.
             </p>
             <div className="flex items-center gap-3">
               <a href={business.phoneHref} className="text-sm font-semibold text-navy-800">{business.phone}</a>

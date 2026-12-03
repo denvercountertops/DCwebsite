@@ -7,7 +7,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/": {
     title: "Denver Countertops | Granite & Quartz Countertops in Denver, CO",
     description:
-      "Custom granite, quartz and quartzite countertops — laser templated, CNC fabricated and installed in-house in 7–10 days. Family owned since 2002. Free quotes: (720) 620-1189.",
+      "Custom granite, quartz and quartzite countertops — laser templated, CNC fabricated and installed in-house in 7–10 days. Family owned since 2008. Free quotes: (720) 620-1189.",
     hero: "/images/gallery/kitchen-2.webp",
   },
   "/countertops": {
@@ -23,9 +23,9 @@ export const pageMeta: Record<string, PageMeta> = {
     hero: "/images/marble.jpg",
   },
   "/deals": {
-    title: "Slab Liquidation Deals | Denver Countertops",
+    title: "Slab Clearance | Denver Countertops",
     description:
-      "Overstock granite, quartz and quartzite slabs at liquidation prices in Denver. Inventory changes daily — place a slab on hold before it's gone.",
+      "Big savings on select granite, quartz, and quartzite slabs in Denver. Browse our slab clearance selection.",
     hero: "/images/marble.jpg",
   },
   "/pricing": {
@@ -43,7 +43,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/about": {
     title: "About Us | Denver Countertops",
     description:
-      "Family owned since 2002, Denver Countertops fabricates and installs custom countertops across Colorado with our own team — we never subcontract.",
+      "Family owned since 2008, Denver Countertops fabricates and installs custom countertops across Colorado with our own team — we never subcontract.",
     hero: "/images/gallery/kitchen-3.webp",
   },
   "/services": {
@@ -66,7 +66,7 @@ export const pageMeta: Record<string, PageMeta> = {
 }
 
 pageMeta["/deals"] = {
-  title: "Full Slab Liquidation Deals | Denver Countertops",
+  title: "Full Slab Clearance | Denver Countertops",
   description: pageMeta["/deals"].description,
   hero: pageMeta["/deals"].hero,
 }

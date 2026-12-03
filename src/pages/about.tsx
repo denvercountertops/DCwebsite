@@ -9,7 +9,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="Colorado's family-owned stone shop since 2002."
+        title="Colorado's family-owned stone shop since 2008."
         intro="Beautiful custom fabricated and installed countertops — handled by our own team from the first measurement to the final installation."
         image="/images/gallery/kitchen-3.webp"
         position="50% 60%"

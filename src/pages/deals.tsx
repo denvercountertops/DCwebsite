@@ -5,9 +5,9 @@ export default function DealsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Slab Deals"
-        title="Full slab liquidation."
-        intro="Overstock granite, quartz and quartzite at a fraction of the regular price. Inventory changes daily — place a slab on hold before it's gone."
+        eyebrow="Slab Clearance"
+        title="Premium Slabs. Clearance Prices."
+        intro="Big savings on select granite, quartz, and quartzite slabs."
         image="/images/marble.jpg"
       />
       <Deals />

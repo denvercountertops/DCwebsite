@@ -14,7 +14,7 @@ export default function NotFoundPage() {
               <Link to="/">Home</Link>
             </Button>
             <Button asChild variant="outline" className="h-12 rounded-sm px-7 text-xs font-semibold tracking-[0.18em] uppercase">
-              <Link to="/deals">Slab deals</Link>
+              <Link to="/deals">Slab Clearance</Link>
             </Button>
             <Button asChild variant="outline" className="h-12 rounded-sm px-7 text-xs font-semibold tracking-[0.18em] uppercase">
               <Link to="/contact">Contact</Link>

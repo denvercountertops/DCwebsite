@@ -355,7 +355,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
     "items": [
       {
         "q": "How long has Denver Countertops been in business?",
-        "a": "We've been proudly serving Colorado with custom fabricated and installed countertops since 2002."
+        "a": "We've been proudly serving Colorado with custom fabricated and installed countertops since 2008."
       },
       {
         "q": "Are you a member of any professional stone associations?",

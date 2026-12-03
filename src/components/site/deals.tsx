@@ -25,8 +25,8 @@ export function Deals({ limit }: { limit?: number }) {
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Slab liquidation" title="Premium slabs at liquidation prices." align="left" light>
-            Overstock and liquidation material — first come, first served. Place a slab on hold before it's gone.
+          <SectionHeading eyebrow="Slab Clearance" title="Premium Slabs. Clearance Prices." align="left" light>
+            Big savings on select granite, quartz, and quartzite slabs.
           </SectionHeading>
           {limit ? (
             <Button
@@ -35,7 +35,7 @@ export function Deals({ limit }: { limit?: number }) {
               className="reveal h-12 rounded-sm border-white/40 bg-transparent px-7 text-xs font-semibold tracking-[0.18em] text-white uppercase hover:bg-white hover:text-navy-900"
             >
               <Link to="/deals">
-                See all {slabs.length} slab deals <ArrowRight />
+                Browse Clearance Slabs <ArrowRight />
               </Link>
             </Button>
           ) : (

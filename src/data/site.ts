@@ -22,10 +22,10 @@ export const navLinks: NavItem[] = [
   { label: "Countertops", to: "/countertops" },
   { label: "Materials", to: "/materials" },
   {
-    label: "Slab Deals",
+    label: "Slab Clearance",
     to: "/deals",
     children: [
-      { label: "Full Slab Deals", to: "/deals", note: "Overstock slabs at liquidation prices" },
+      { label: "Full Slab Clearance", to: "/deals", note: "Select slabs at clearance prices" },
       { label: "Remnants", to: "/deals/remnants", note: "For vanities, fireplaces & small projects" },
     ],
   },
@@ -36,7 +36,7 @@ export const navLinks: NavItem[] = [
     label: "About",
     to: "/about",
     children: [
-      { label: "About Us", to: "/about", note: "Family owned since 2002" },
+      { label: "About Us", to: "/about", note: "Family owned since 2008" },
       { label: "Service Areas", to: "/service-areas", note: "Denver metro & Front Range" },
       { label: "Blog", to: "/blog", note: "Countertop & remodeling tips" },
       { label: "FAQ", to: "/faq", note: "80+ answers" },
@@ -134,20 +134,20 @@ export const materialSwatches = [
 ]
 
 export const aboutStory = [
-  "Denver Countertops has been proudly providing Colorado with beautiful custom fabricated and installed countertops and more since 2002. Our number one priority is to ensure an excellent customer service experience, combining exceptional stone quality with the outstanding services we provide.",
+  "Denver Countertops has been proudly providing Colorado with beautiful custom fabricated and installed countertops and more since 2008. Our number one priority is to ensure an excellent customer service experience, combining exceptional stone quality with the outstanding services we provide.",
   "We want you to be completely satisfied with your experience from the first moments of your design to the successful installation and completion of your project. We strive to make your entire experience working with us easy and enjoyable.",
   "From measuring to fabrication and installation, we make sure that your project is handled by the best professionals in the industry. Our teams of fabricators and installation specialists pay special attention to every detail, ensuring that your project is done on time and finished beautifully. We take great pride in our work, and we want our customers to feel that same pride in their new countertops and stonework.",
 ]
 
 export const trustPoints = [
-  "Family owned since 2002",
+  "Family owned since 2008",
   "We never subcontract — one team from template to install",
   "7–10 day turnaround",
-  "Denver's largest in-stock slab selection",
+  "One-day installation",
 ]
 
 export const stats = [
-  { value: "2002", label: "Family owned since" },
+  { value: "2008", label: "Family owned since" },
   { value: "7–10", label: "Days, template to install" },
   { value: "100%", label: "In-house. Never subcontracted" },
   { value: "70+", label: "Granite variations in stock" },
@@ -159,7 +159,7 @@ export const services = [
     title: "Custom Countertops",
     image: "/images/gallery/kitchen-3.webp",
     description:
-      "Countertops are our main product and what we've done since 2002. Granite, quartz, quartzite and marble for kitchens, islands, vanities and more — laser templated, CNC fabricated in our own shop, and installed by our own team in 7–10 days.",
+      "Countertops are our main product and what we've done since 2008. Granite, quartz, quartzite and marble for kitchens, islands, vanities and more — laser templated, CNC fabricated in our own shop, and installed by our own team in 7–10 days.",
     bullets: ["Digital laser templating", "CNC fabrication", "Any edge profile", "1-year workmanship warranty"],
   },
   {

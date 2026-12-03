@@ -21,7 +21,7 @@ export function Hero() {
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <p className="eyebrow mb-6 flex items-center gap-3 text-white/85 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <span className="h-px w-8 bg-white/50" />
-            Family owned in Colorado since 2002
+            Family owned in Colorado since 2008
             <span className="h-px w-8 bg-white/50" />
           </p>
           <h1 className="font-heading text-[2.75rem] leading-[1.02] text-balance drop-shadow-sm sm:text-6xl md:text-7xl lg:text-[5.5rem] animate-in fade-in slide-in-from-bottom-6 duration-1000">
@@ -45,7 +45,7 @@ export function Hero() {
               className="h-13 rounded-sm border-white/60 bg-white/5 px-8 text-xs font-semibold tracking-[0.2em] uppercase text-white backdrop-blur hover:bg-white hover:text-ink"
             >
               <Link to="/deals">
-                Shop slab deals <ArrowRight />
+                Browse Clearance Slabs <ArrowRight />
               </Link>
             </Button>
           </div>
