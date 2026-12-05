@@ -13,6 +13,14 @@ export function Intro() {
           <h2 className="font-heading text-4xl leading-[1.08] text-navy-900 md:text-5xl">
             The perfect countertop is just a call away.
           </h2>
+          <img
+            src="/images/gallery/kitchen-1.webp"
+            alt="White countertops and island in a kitchen with navy cabinets and brass hardware"
+            width={1024}
+            height={682}
+            loading="lazy"
+            className="mt-8 aspect-video w-full rounded-sm object-cover object-[50%_60%]"
+          />
         </div>
         <div className="reveal flex flex-col gap-5 text-base leading-relaxed text-muted-foreground md:text-lg">
           <p>
