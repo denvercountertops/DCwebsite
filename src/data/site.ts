@@ -66,7 +66,7 @@ export const fabricationSteps = [
   },
   {
     title: "Slab selection & layout",
-    text: "Compare samples in our showroom. Every slab varies, so we recommend an appointment to see full slabs at one of our granite vendors' warehouses. Our team plans seams and vein flow. Vein matching and book-matching are available.",
+    text: "Compare samples in our showroom. Natural stone varies from slab to slab, so we recommend an appointment to see full slabs of granite, quartzite, marble or soapstone at one of our vendors' warehouses. Our team plans seams and vein flow. Vein matching and book-matching are available.",
     detail: "You choose your slab",
   },
   {
@@ -317,7 +317,7 @@ export const processSteps = [
   },
   {
     title: "Design",
-    text: "Our designers work hand-in-hand with you to choose your stone, edge profile, sink and faucet. Compare samples in our showroom, then see full slabs by appointment at one of our granite vendors' warehouses.",
+    text: "Our designers work hand-in-hand with you to choose your stone, edge profile, sink and faucet. Compare samples in our showroom, then see natural stone slabs, such as granite, quartzite, marble or soapstone, by appointment at one of our vendors' warehouses.",
   },
   {
     title: "CNC Fabrication",

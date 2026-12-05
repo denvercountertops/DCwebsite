@@ -82,7 +82,7 @@ export function CityPage() {
     },
     {
       q: "Can I see my slab before it's cut?",
-      a: `Yes — visit our showroom at ${business.address} to compare samples and see edge profiles. Every slab is different, so we recommend an appointment to meet us at one of our granite vendors' warehouses, where you can see the full slabs in person.`,
+      a: `Yes — visit our showroom at ${business.address} to compare samples and see edge profiles. Every natural stone slab is different, so we recommend an appointment to meet us at one of our vendors' warehouses, where you can see full slabs of granite, quartzite, marble, soapstone and other natural stone in person.`,
     },
     {
       q: "Do you offer free estimates?",

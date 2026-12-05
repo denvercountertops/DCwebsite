@@ -247,7 +247,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
       },
       {
         "q": "Can I see full slabs before I choose?",
-        "a": "Yes. We have remnants and some slabs you can see at our shop. Because every slab is different, we recommend scheduling an appointment to meet us at one of our granite vendors' warehouses, where you can see the full slabs in person."
+        "a": "Yes. We have remnants and some slabs you can see at our shop. Because every natural stone slab is different, we recommend scheduling an appointment to meet us at one of our vendors' warehouses, where you can see full slabs of granite, quartzite, marble, soapstone and other natural stone in person."
       }
     ]
   },

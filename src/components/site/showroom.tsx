@@ -26,8 +26,7 @@ export function Showroom() {
             <div className="reveal mt-8 rounded-sm bg-stone-50 p-6">
               <p className="font-heading text-2xl text-navy-900">Want to see full slabs?</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Every slab is different. We recommend scheduling an appointment to meet us at one of our granite vendors&apos; warehouses, where
-                you can see the full slabs in person.
+                Every natural stone slab is different. We recommend scheduling an appointment to meet us at one of our vendors&apos; warehouses, where you can see full slabs of granite, quartzite, marble, soapstone and other natural stone in person.
               </p>
             </div>
 
@@ -91,10 +90,11 @@ export function Showroom() {
         <div className="reveal mt-16 grid gap-8 rounded-sm border border-stone-200 bg-stone-50 p-6 sm:p-10 lg:grid-cols-[1.5fr_1fr] lg:items-center">
           <div>
             <p className="eyebrow text-brand-red">Contractors · Builders · Developers · Designers</p>
-            <h3 className="mt-3 font-heading text-3xl text-navy-900 md:text-4xl">Come work with us.</h3>
+            <h3 className="mt-3 font-heading text-3xl text-navy-900 md:text-4xl">Your countertop partner on every project.</h3>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              We want to build a great working relationship with you and give you a great experience. Stop by to see samples,
-              tour our fabrication facility and talk about volume pricing for your projects.
+              Whether you&apos;re a contractor, builder, developer or designer, we want to work alongside you. Compare samples
+              from many brands in one showroom, tour our fabrication facility and talk with us about volume pricing for your
+              projects.
             </p>
           </div>
           <div className="flex flex-col gap-3">
