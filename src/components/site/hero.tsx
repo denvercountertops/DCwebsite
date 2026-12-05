@@ -28,8 +28,8 @@ export function Hero() {
             Custom countertops, designed &amp; installed in <em className="text-white/90">7–10 days.</em>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg animate-in fade-in slide-in-from-bottom-6 duration-1000 [animation-delay:150ms] [animation-fill-mode:both]">
-            Great service, professional installation, and competitive pricing. Granite, quartz, quartzite and marble —
-            from Denver's largest in-stock slab selection, fabricated and installed by our own team.
+            Great service, professional installation, and competitive pricing. Compare granite, quartz, quartzite and marble
+            samples from many brands in one showroom, fabricated and installed by our own team.
           </p>
 
           <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row animate-in fade-in slide-in-from-bottom-6 duration-1000 [animation-delay:300ms] [animation-fill-mode:both]">

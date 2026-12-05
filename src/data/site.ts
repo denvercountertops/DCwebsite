@@ -65,9 +65,9 @@ export const fabricationSteps = [
     detail: "Measured in your home",
   },
   {
-    title: "Slab selection & layout",
-    text: "Pick your exact slab at our shop and be part of the layout, or trust our team to plan seams and vein flow. Vein matching and book-matching are available.",
-    detail: "You choose your slab",
+    title: "Color selection & layout",
+    text: "Choose your color from samples in our showroom, and our team plans seams and vein flow. Vein matching and book-matching are available.",
+    detail: "You choose your color",
   },
   {
     title: "CNC fabrication",
@@ -127,7 +127,7 @@ export const overhangGuide = [
 ]
 
 export const materialSwatches = [
-  { name: "Granite", image: "/images/slabs/whisper-white.webp", position: "50% 50%", text: "Natural, heat-resistant and one-of-a-kind. 70+ variations in stock." },
+  { name: "Granite", image: "/images/slabs/whisper-white.webp", position: "50% 50%", text: "Natural, heat-resistant and one-of-a-kind. Many colors to compare." },
   { name: "Quartz", image: "/images/slabs/calacatta-ocellio.webp", position: "80% 80%", text: "Non-porous, low-maintenance and consistent. Never needs sealing." },
   { name: "Quartzite", image: "/images/slabs/platinum.webp", position: "50% 50%", text: "Natural stone as tough as granite, with marble-like veining." },
   { name: "Marble", image: "/images/marble.jpg", position: "50% 50%", text: "Timeless luxury for islands, bars and bathrooms." },
@@ -150,7 +150,7 @@ export const stats = [
   { value: "2008", label: "Family owned since" },
   { value: "7–10", label: "Days, template to install" },
   { value: "100%", label: "In-house. Never subcontracted" },
-  { value: "70+", label: "Granite variations in stock" },
+  { value: "1", label: "Showroom to compare many brands" },
 ]
 
 export const services = [
@@ -234,9 +234,9 @@ export const pricingPrograms = [
   {
     name: "Build Your Own",
     tag: "Most flexible",
-    price: "Starting at $18/sq ft.",
+    price: "Starting at $30/sq ft.",
     unit: "",
-    priceDetail: "$18/sq ft fabrication + $12/sq ft installation.",
+    priceDetail: "Installed: $18/sq ft fabrication + $12/sq ft installation.",
     description:
       "Pick from our full list of services — Standard or Premium — and design your project your way, whether it's a kitchen, bathroom, or anything else. Works with early payment at the start of the project.",
     features: [
@@ -273,10 +273,10 @@ export const pricingPrograms = [
     price: "Ask",
     unit: "for the color list",
     description:
-      "Partnered with Daltile and trusted by hundreds of contractors across Colorado. Pay only for the square footage you need — no overbuying — from the 10 most popular colors we keep in stock.",
+      "Partnered with Daltile and trusted by hundreds of contractors across Colorado. Pay only for the square footage you need — no overbuying — from 10 popular colors.",
     features: [
       "Pay only for the sq ft you need",
-      "10 most popular colors in stock",
+      "10 popular colors to choose from",
       "Daltile partnership",
       "Fast, simple quotes",
     ],
@@ -306,7 +306,7 @@ export const processSteps = [
   },
   {
     title: "Design",
-    text: "Our designers work hand-in-hand with you to choose your stone, edge profile, sink and faucet. Visit the shop and pick your exact slab.",
+    text: "Our designers work hand-in-hand with you to choose your stone, edge profile, sink and faucet. Visit the showroom and choose your color from samples.",
   },
   {
     title: "CNC Fabrication",
@@ -320,8 +320,8 @@ export const processSteps = [
 
 export const whyUs = [
   {
-    title: "Huge Selection",
-    text: "We proudly offer a wide variety of granite, quartz and quartzite. If you have something in mind, it's likely we have it.",
+    title: "Wide Selection",
+    text: "We proudly offer a wide variety of granite, quartz and quartzite. Tell us what you have in mind and we'll check with our suppliers.",
   },
   {
     title: "Precision Fabrication",
@@ -360,7 +360,7 @@ export const materials = [
     name: "Granite",
     summary:
       "A natural stone quarried from the earth, so every slab is one-of-a-kind. Handles hot pots and pans well and offers unmatched natural beauty.",
-    good: ["Heat-resistant", "Very hard & scratch-resistant", "One-of-a-kind patterns", "70+ variations in stock"],
+    good: ["Heat-resistant", "Very hard & scratch-resistant", "One-of-a-kind patterns", "Many colors to compare"],
     care: "Seal on installation and roughly every 1–2 years.",
     bestFor: "Busy kitchens, heavy cooking, outdoor kitchens (sun-safe colors)",
   },

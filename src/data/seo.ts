@@ -19,7 +19,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/materials": {
     title: "Countertop Materials Guide | Granite, Quartz, Quartzite | Denver Countertops",
     description:
-      "Compare granite, quartz, quartzite, marble and soapstone countertops — durability, care and best uses — then see 70+ granite variations in stock at our Englewood showroom.",
+      "Compare granite, quartz, quartzite, marble and soapstone countertops — durability, care and best uses — then compare samples from many brands at our Englewood showroom.",
     hero: "/images/marble.jpg",
   },
   "/deals": {

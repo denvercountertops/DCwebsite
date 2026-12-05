@@ -1,0 +1,63 @@
+# Denver Countertops test website: working instructions
+
+Read `HANDOFF.md` first. Where it and this file disagree, this file wins.
+(`HANDOFF.md` says to commit and push to `main`. Do not do that without the owner's approval.)
+
+## The site
+
+- Repository: `denvercountertops/DCwebsite`, branch `main`.
+- Test site: https://denvercountertops123.netlify.app/
+- Netlify publishes automatically from `main`, so anything pushed or merged there goes public.
+- The new site is not live and has no launch date.
+- Work only on this test site. Do not change the current denvercounter.com website, its domain or DNS, or its GoHighLevel account.
+- Use a fresh copy from GitHub, not older local folders or exports.
+
+## Business facts
+
+- Denver Countertops, 2101 W College Ave, Englewood, CO 80110. Phone (720) 620-1189. Since 2008.
+- Granite, quartz, quartzite and laminate fabrication and installation, residential and commercial, with in-house CNC.
+
+## Goal
+
+An interesting, easy-to-view site that leads customers to call, request a quote, use the sketch tool or visit the showroom.
+
+**Key message:** compare samples from many brands in one showroom, instead of driving from vendor to vendor.
+
+**Audiences (both matter):**
+- Homeowners: higher price per job.
+- Builders and contractors: higher volume.
+
+## Rules
+
+- Keep the current design (colors, fonts, spacing, layout).
+- Work on a separate branch and show the owner a preview. Do not push to or merge into `main` until the owner approves.
+- Never invent claims, prices, reviews, hours or credentials. Ask the owner.
+- The marketing team handles chatbot, lead capture and analytics. Don't build those, but say so if something looks broken.
+- Explain things in plain language. Give the answer first, and say so if you think the owner is wrong.
+
+## Open questions (ask before working on these)
+
+- Do we keep any slabs at the shop, such as clearance pieces and remnants?
+- What are the showroom hours, including Saturday?
+
+## Decided
+
+- Build Your Own headline shows $30/sq ft installed, with the $18 fabrication + $12 installation split underneath.
+- Do not claim slabs are in stock. Slabs are bought from vendors.
+- Laminate is a service the business offers.
+
+## Next ideas (propose a plan first, one at a time)
+
+1. Showroom section: key message, sample display photos, brands, hours, directions and a "Visit our showroom" button.
+2. "For Builders" page linked in the menu: what we offer, example projects and how to request a bid.
+3. Full review on phone and computer: links, sketch tool, pricing math, load speed and search basics. Rank findings as Fix now, Improve soon or Idea.
+
+## Waiting on the marketing team
+
+- Quote requests are not being delivered yet.
+- Chatbot and analytics are not connected.
+
+## Developer notes
+
+- `npm ci`, `npm run dev`, `npm run build` (output in `dist/`).
+- Tests: `node --test tests/estimate.test.mjs tests/analytics.test.mjs`.

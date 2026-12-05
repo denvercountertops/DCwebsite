@@ -5,7 +5,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
     "items": [
       {
         "q": "What countertop materials do you offer?",
-        "a": "Granite, quartz, marble, quartzite, soapstone, and porcelain slabs/panels — plus a large selection of remnants for smaller projects like vanities and fireplaces."
+        "a": "Granite, quartz, marble, quartzite, soapstone, laminate, and porcelain slabs/panels — plus a large selection of remnants for smaller projects like vanities and fireplaces."
       },
       {
         "q": "What's the difference between granite and quartz?",
@@ -29,7 +29,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
       },
       {
         "q": "Do you offer laminate or butcher block countertops?",
-        "a": "We specialize in natural and engineered stone and porcelain — granite, quartz, marble, quartzite, and soapstone. Call us to discuss whether a stone alternative fits your project and budget."
+        "a": "Yes, we fabricate and install laminate countertops, along with granite, quartz and quartzite. For butcher block, call us to discuss your project."
       },
       {
         "q": "What is porcelain used for — countertops or walls?",
@@ -77,8 +77,8 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
         "a": "Many granite colors handle full sun well; a few resin-treated colors are better suited to indoor use. We'll help you pick a sun-safe color for outdoor kitchens and patios."
       },
       {
-        "q": "How many granite colors do you carry?",
-        "a": "We stock over 70 granite variations in slab and tile, sourced from Brazil, India, Spain, Norway, Canada, and beyond — plus remnants for smaller jobs."
+        "q": "How many granite colors can I choose from?",
+        "a": "We work with multiple suppliers, so you can compare many granite colors. Visit the showroom to see samples."
       }
     ]
   },
@@ -102,7 +102,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
         "a": "Yes, many quartz lines are designed to mimic the veining and softness of Carrara or Calacatta marble while keeping quartz's durability and low maintenance."
       },
       {
-        "q": "Which quartz brands do you carry?",
+        "q": "Which quartz brands do you work with?",
         "a": "We work with Cambria, Arizona Tile/Della Terra, Daltile, MSI, Silestone, and several other major quartz manufacturers, so you have options across every price point."
       },
       {
@@ -246,8 +246,8 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
         "a": "No — from template through fabrication and installation, you work directly with Denver Countertops employees at every step."
       },
       {
-        "q": "Can I visit the shop to pick my exact slab?",
-        "a": "Yes, we encourage it. You're welcome to be part of the layout process at our facility, or you can trust our team to lay it out for you."
+        "q": "Can I visit the showroom to choose my material?",
+        "a": "Yes, we encourage it. Choose your color from samples in our showroom, and our team will lay out your countertops."
       }
     ]
   },
@@ -256,11 +256,11 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
     "items": [
       {
         "q": "How much do countertops cost?",
-        "a": "Pricing depends on material, edge profile, and cutouts, but our Standard program starts around $42 per square foot fully installed (material not included). Ask about our Build Your Own program starting at $18/sq ft for fabrication alone."
+        "a": "Pricing depends on material, edge profile, and cutouts, but our Standard program starts around $42 per square foot fully installed (material not included). Ask about our Build Your Own program starting at $30/sq ft installed ($18 fabrication + $12 installation)."
       },
       {
         "q": "What's the difference between your pricing programs?",
-        "a": "Build Your Own (BYO) lets you pick individual services à la carte starting at $18/sq ft for fabrication, plus $12/sq ft installation and an optional $250 template appointment. Customers who are certain of their dimensions may decline the appointment and supply their own measurements. Free on-site template is included with Standard Service only; DC Value uses a curated set of 10 popular in-stock colors for straightforward, budget-friendly pricing; Standard is full-service with any supplier's material, starting at $42/sq ft. Trade & Volume offers special pricing for contractors, designers, developers, and other fabricators with volume work. Contact us to discuss your project scope and expected volume."
+        "a": "Build Your Own (BYO) lets you pick individual services à la carte starting at $30/sq ft installed ($18 fabrication + $12 installation), plus an optional $250 template appointment. Customers who are certain of their dimensions may decline the appointment and supply their own measurements. Free on-site template is included with Standard Service only; DC Value uses a curated set of 10 popular colors for straightforward, budget-friendly pricing; Standard is full-service with any supplier's material, starting at $42/sq ft. Trade & Volume offers special pricing for contractors, designers, developers, and other fabricators with volume work. Contact us to discuss your project scope and expected volume."
       },
       {
         "q": "Is the material included in your pricing?",

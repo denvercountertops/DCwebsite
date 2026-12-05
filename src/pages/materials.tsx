@@ -8,7 +8,7 @@ export default function MaterialsPage() {
       <PageHero
         eyebrow="Materials"
         title="Find the right stone for your home."
-        intro="Granite, quartz, quartzite, marble and soapstone countertops — we carry a huge selection, with over 70 granite variations in stock."
+        intro="Granite, quartz, quartzite, marble and soapstone countertops — compare samples from many brands at our Englewood showroom."
         image="/images/marble.jpg"
         position="30% 50%"
       />

@@ -9,7 +9,7 @@ export function Materials() {
     <section id="materials" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading eyebrow="Material guide" title="Granite, quartz, or something else?">
-          Every stone has its strengths. Compare them side by side — then come see the real slabs in our showroom.
+          Every stone has its strengths. Compare them side by side — then come compare samples in our showroom.
         </SectionHeading>
 
         <Tabs defaultValue={materials[0].name} className="reveal mt-12 gap-8">

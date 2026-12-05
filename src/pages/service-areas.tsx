@@ -81,8 +81,8 @@ export function CityPage() {
       a: "Most projects run 7–10 business days from template to final installation, depending on material availability and project size. Most installs are finished in a single day.",
     },
     {
-      q: "Can I see my slab before it's cut?",
-      a: `Yes — visit our showroom at ${business.address} to pick your exact slab, see edge profile samples and be part of the layout.`,
+      q: "Can I see samples before I decide?",
+      a: `Yes — visit our showroom at ${business.address} to choose your color from samples and see edge profile samples.`,
     },
     {
       q: "Do you offer free estimates?",
@@ -141,7 +141,7 @@ export function CityPage() {
 
           <div className="reveal flex flex-col gap-6">
             <div className="rounded-sm bg-navy-900 p-8 text-white">
-              <p className="eyebrow text-white/60">Showroom & slab yard</p>
+              <p className="eyebrow text-white/60">Showroom & shop</p>
               <p className="mt-3 font-heading text-2xl">{business.address}</p>
               <ul className="mt-4 grid gap-1 text-sm text-white/80">
                 {business.hours.map((h) => (

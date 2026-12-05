@@ -51,7 +51,7 @@ export const cities: City[] = [
     intro:
       "From Olde Town Arvada to newer neighborhoods to the west, we design, fabricate and install custom countertops throughout Arvada.",
     detail:
-      "Choose from Denver's largest in-stock slab selection, see edge samples in our showroom, and get your countertops installed by our own crew — most installs are finished in a single day.",
+      "Compare samples from many brands and see edge profiles in our showroom, and get your countertops installed by our own crew — most installs are finished in a single day.",
     nearby: ["westminster", "lakewood", "broomfield"],
     image: "/images/projects/project-2.webp",
   },
@@ -82,9 +82,9 @@ export const cities: City[] = [
     name: "Centennial",
     county: "Arapahoe County",
     intro:
-      "Custom countertops for Centennial homes in the south metro — just a short drive from our Englewood showroom and slab yard.",
+      "Custom countertops for Centennial homes in the south metro — just a short drive from our Englewood showroom and shop.",
     detail:
-      "Centennial homeowners can stop by our showroom at 2101 W College Ave in Englewood to pick their exact slab, see edge profile samples and talk through sinks and cutouts with our team.",
+      "Centennial homeowners can stop by our showroom at 2101 W College Ave in Englewood to compare samples from many brands, see edge profile samples and talk through sinks and cutouts with our team.",
     nearby: ["castle-rock", "aurora", "denver"],
     image: "/images/projects/project-6.webp",
   },
