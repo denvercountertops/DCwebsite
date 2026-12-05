@@ -23,12 +23,22 @@ export function Showroom() {
               ))}
             </ul>
 
+            <div className="reveal mt-8 rounded-sm bg-stone-50 p-6">
+              <p className="font-heading text-2xl text-navy-900">Want to see full slabs?</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Every slab is different. We recommend scheduling an appointment to meet us at one of our granite vendors&apos; warehouses, where
+                you can see the full slabs in person.
+              </p>
+            </div>
+
             <div className="reveal mt-10 border-t border-stone-200 pt-8">
               <p className="eyebrow text-muted-foreground">Brands include</p>
               <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-4">
                 {partnerLogos.map((p) => (
                   <li key={p.name} className="flex justify-center">
-                    <img src={p.src} alt={p.name} width={p.w} height={p.h} loading="lazy" className="h-9 w-auto max-w-full object-contain" />
+                    <a href={p.url} target="_blank" rel="noreferrer" aria-label={`${p.name} website (opens in a new tab)`} className="flex min-h-11 items-center rounded-sm transition-opacity hover:opacity-70">
+                      <img src={p.src} alt={p.name} width={p.w} height={p.h} loading="lazy" className="h-9 w-auto max-w-full object-contain" />
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -48,8 +58,8 @@ export function Showroom() {
               ))}
             </ul>
             <p className="mt-5 text-sm leading-relaxed text-white/80">
-              Walk-ins are welcome during weekday hours. We recommend an appointment, so we can give you the full time you
-              deserve.
+              No appointment is needed to visit the showroom or tour our shop on weekdays. Walk-ins are welcome, though we
+              recommend an appointment so we can give you the full time you deserve.
             </p>
             <div className="mt-8 flex flex-col gap-3">
               <Button asChild className="h-12 rounded-sm bg-brand-red px-4 text-xs font-semibold tracking-[0.18em] uppercase hover:bg-brand-red-dark">

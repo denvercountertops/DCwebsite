@@ -37,7 +37,7 @@ An interesting, easy-to-view site that leads customers to call, request a quote,
 
 ## Open questions (ask before working on these)
 
-- Do we keep any slabs at the shop, such as clearance pieces and remnants?
+- Are the six Slab Clearance listings, with their prices and quantities, still current?
 
 ## Decided
 
@@ -45,7 +45,8 @@ An interesting, easy-to-view site that leads customers to call, request a quote,
 - Do not claim slabs are in stock. Slabs are bought from vendors.
 - Laminate is a service the business offers.
 - Showroom hours: Monday–Friday 8:00am–4:30pm, Saturday by appointment only, Sunday closed.
-- Showroom visits: walk-ins welcome, appointments recommended. Edge samples, countertops on display, quartz, quartzite and granite samples. Customers can tour the fabrication facility.
+- Showroom visits and shop tours: no appointment needed, but recommended (Saturday is by appointment only).
+- We have remnants and some slabs at the shop. To see full slabs, recommend an appointment to meet at a granite vendor's warehouse. Edge samples, countertops on display, quartz, quartzite and granite samples. Customers can tour the fabrication facility.
 - Brands: Cambria, Arizona Tile, Silestone, MSI, Dorado, Daltile, Francini and others.
 - Make the site inviting to contractors, builders, developers and designers.
 - Showroom photos are coming from the owner later (add them to `showroomPhotos` in `src/data/site.ts`).

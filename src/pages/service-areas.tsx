@@ -81,8 +81,8 @@ export function CityPage() {
       a: "Most projects run 7–10 business days from template to final installation, depending on material availability and project size. Most installs are finished in a single day.",
     },
     {
-      q: "Can I see samples before I decide?",
-      a: `Yes — visit our showroom at ${business.address} to choose your color from samples and see edge profile samples.`,
+      q: "Can I see my slab before it's cut?",
+      a: `Yes — visit our showroom at ${business.address} to compare samples and see edge profiles. Every slab is different, so we recommend an appointment to meet us at one of our granite vendors' warehouses, where you can see the full slabs in person.`,
     },
     {
       q: "Do you offer free estimates?",

@@ -44,14 +44,14 @@ export function Reviews() {
 }
 
 export const partnerLogos = [
-  { name: "Cambria", w: 218, h: 52 },
-  { name: "Arizona Tile", w: 218, h: 52 },
-  { name: "Silestone", w: 218, h: 52 },
-  { name: "MSI", w: 158, h: 66 },
-  { name: "Dorado", w: 389, h: 129 },
-  { name: "Daltile", w: 1423, h: 291 },
-  { name: "Q Premium Natural Quartz by MSI", w: 158, h: 75 },
-  { name: "Francini", w: 557, h: 151 },
+  { name: "Cambria", w: 218, h: 52, url: "https://www.cambriausa.com/" },
+  { name: "Arizona Tile", w: 218, h: 52, url: "https://www.arizonatile.com/" },
+  { name: "Silestone", w: 218, h: 52, url: "https://www.silestone.com/" },
+  { name: "MSI", w: 158, h: 66, url: "https://www.msisurfaces.com/" },
+  { name: "Dorado", w: 389, h: 129, url: "https://doradosurfaces.com/" },
+  { name: "Daltile", w: 1423, h: 291, url: "https://www.daltile.com/" },
+  { name: "Q Premium Natural Quartz by MSI", w: 158, h: 75, url: "https://www.msisurfaces.com/quartz-countertops/" },
+  { name: "Francini", w: 557, h: 151, url: "https://www.francinimarble.com/" },
 ].map((p, i) => ({ ...p, src: `/images/partners/partner-${i + 1}.png` }))
 
 export function Partners() {
@@ -61,16 +61,25 @@ export function Partners() {
       <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         <div className="flex w-max animate-marquee items-center gap-16 pr-16">
           {[...partnerLogos, ...partnerLogos].map((p, i) => (
-            <img
+            <a
               key={i}
-              src={p.src}
-              alt={i < partnerLogos.length ? p.name : ""}
+              href={p.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${p.name} website (opens in a new tab)`}
               aria-hidden={i >= partnerLogos.length || undefined}
-              width={p.w}
-              height={p.h}
-              loading="lazy"
-              className="h-10 w-auto max-w-[160px] object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0"
-            />
+              tabIndex={i >= partnerLogos.length ? -1 : undefined}
+              className="flex min-h-11 shrink-0 items-center rounded-sm"
+            >
+              <img
+                src={p.src}
+                alt={i < partnerLogos.length ? p.name : ""}
+                width={p.w}
+                height={p.h}
+                loading="lazy"
+                className="h-10 w-auto max-w-[160px] object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0"
+              />
+            </a>
           ))}
         </div>
       </div>

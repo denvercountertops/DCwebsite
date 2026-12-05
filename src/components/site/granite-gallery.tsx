@@ -17,8 +17,8 @@ export function GraniteGallery() {
     <div id="granite-colors" className="mt-10">
       <h3 className="font-heading text-3xl text-navy-900">Granite colors</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Tap a color to see it larger. Granite is natural stone, so each slab varies from its photo. Ask us about
-        availability.
+        Tap a color to see it larger. Granite is natural stone, so each slab varies from its photo. We recommend an appointment to see full slabs in
+        person at one of our granite vendors&apos; warehouses.
       </p>
 
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

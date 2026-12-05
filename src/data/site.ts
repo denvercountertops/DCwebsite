@@ -65,9 +65,9 @@ export const fabricationSteps = [
     detail: "Measured in your home",
   },
   {
-    title: "Color selection & layout",
-    text: "Choose your color from samples in our showroom, and our team plans seams and vein flow. Vein matching and book-matching are available.",
-    detail: "You choose your color",
+    title: "Slab selection & layout",
+    text: "Compare samples in our showroom. Every slab varies, so we recommend an appointment to see full slabs at one of our granite vendors' warehouses. Our team plans seams and vein flow. Vein matching and book-matching are available.",
+    detail: "You choose your slab",
   },
   {
     title: "CNC fabrication",
@@ -138,6 +138,7 @@ export const showroomHighlights = [
   "Edge profiles",
   "Countertops on display",
   "Tours of our fabrication facility",
+  "Remnants and some slabs at our shop",
 ]
 
 // Add showroom photos here (files in public/images/showroom/). Nothing shows until the list has photos.
@@ -316,7 +317,7 @@ export const processSteps = [
   },
   {
     title: "Design",
-    text: "Our designers work hand-in-hand with you to choose your stone, edge profile, sink and faucet. Visit the showroom and choose your color from samples.",
+    text: "Our designers work hand-in-hand with you to choose your stone, edge profile, sink and faucet. Compare samples in our showroom, then see full slabs by appointment at one of our granite vendors' warehouses.",
   },
   {
     title: "CNC Fabrication",

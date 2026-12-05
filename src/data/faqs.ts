@@ -246,8 +246,8 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
         "a": "No — from template through fabrication and installation, you work directly with Denver Countertops employees at every step."
       },
       {
-        "q": "Can I visit the showroom to choose my material?",
-        "a": "Yes, we encourage it. Choose your color from samples in our showroom, and our team will lay out your countertops."
+        "q": "Can I see full slabs before I choose?",
+        "a": "Yes. We have remnants and some slabs you can see at our shop. Because every slab is different, we recommend scheduling an appointment to meet us at one of our granite vendors' warehouses, where you can see the full slabs in person."
       }
     ]
   },
@@ -375,7 +375,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
       },
       {
         "q": "Where is your showroom located?",
-        "a": "2101 W College Ave, Englewood, CO. We're open Monday–Friday 8am–4:30pm, Saturday by appointment only, and closed Sunday. Walk-ins are welcome during weekday hours, though we recommend an appointment. You can also tour our fabrication facility."
+        "a": "2101 W College Ave, Englewood, CO. We're open Monday–Friday 8am–4:30pm, Saturday by appointment only, and closed Sunday. No appointment is needed to visit the showroom or tour our fabrication facility on weekdays, though we recommend one."
       },
       {
         "q": "Can I repair a chip, crack, or stain years after installation?",
