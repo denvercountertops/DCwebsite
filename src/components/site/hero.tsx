@@ -101,7 +101,7 @@ export function PageHero({
         </nav>
         <h1
           className={`max-w-4xl font-heading leading-[1.03] text-balance animate-in fade-in slide-in-from-bottom-4 duration-700 ${
-            title.length > 45 ? "text-4xl md:text-6xl" : "text-5xl md:text-7xl"
+            title.length > 45 ? "text-4xl md:text-6xl" : "text-[length:clamp(2.25rem,12vw,3rem)] md:text-7xl"
           }`}
         >
           {title}
