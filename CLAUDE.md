@@ -9,6 +9,7 @@ Read `HANDOFF.md` first. Where it and this file disagree, this file wins.
 - Test site: https://denvercountertops123.netlify.app/
 - Netlify publishes automatically from `main`, so anything pushed or merged there goes public.
 - The new site is not live and has no launch date.
+- The test site is hidden from search engines (any `.netlify.app` address; see `scripts/prerender.mjs`). Before launch, make the real domain the primary address in Netlify, redeploy, and check pages no longer say `noindex`.
 - Work only on this test site. Do not change the current denvercounter.com website, its domain or DNS, or its GoHighLevel account.
 - Use a fresh copy from GitHub, not older local folders or exports.
 

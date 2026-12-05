@@ -8,6 +8,9 @@ const ssrDir = join(root, "dist-ssr")
 
 // Netlify sets URL to the site's primary address (the custom domain once one is connected).
 const site = (process.env.SITE_URL || process.env.URL || "https://www.denvercounter.com").replace(/\/$/, "")
+// The netlify.app address is the test site: keep it out of search engines. This lifts itself
+// once a real domain is the site's primary address.
+const testSite = new URL(site).hostname.endsWith(".netlify.app")
 
 const { render, pageMeta, notFoundMeta, faqs } = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href)
 const template = readFileSync(join(dist, "index.html"), "utf8")
@@ -59,7 +62,7 @@ for (const path of routes) {
   const nested = path.split("/").length > 2
   const file = path === "/" ? "index.html" : nested ? `_pages${path}.html` : `${path.slice(1)}.html`
   mkdirSync(dirname(join(dist, file)), { recursive: true })
-  writeFileSync(join(dist, file), page(path, pageMeta[path], { indexable: !pageMeta[path].noindex }))
+  writeFileSync(join(dist, file), page(path, pageMeta[path], { indexable: !testSite && !pageMeta[path].noindex }))
   if (nested) rewrites.push(`${path}  /${file}  200`)
 }
 const redirectsFile = join(dist, "_redirects")
@@ -76,5 +79,7 @@ writeFileSync(
 )
 writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`)
 
+if (testSite) writeFileSync(join(dist, "_headers"), "/*\n  X-Robots-Tag: noindex\n")
+
 rmSync(ssrDir, { recursive: true, force: true })
-console.log(`Prerendered ${routes.length} pages + 404 for ${site}`)
+console.log(`Prerendered ${routes.length} pages + 404 for ${site}${testSite ? " (hidden from search engines)" : ""}`)
