@@ -7,6 +7,7 @@ export type City = {
   areas?: string[]
   nearby: string[]
   image: string
+  seo?: { title: string; description: string }
 }
 
 export const cities: City[] = [
@@ -21,6 +22,22 @@ export const cities: City[] = [
     areas: ["Cherry Creek", "LoDo", "LoHi", "RiNo", "Wash Park", "Hilltop"],
     nearby: ["aurora", "lakewood", "centennial"],
     image: "/images/projects/project-7.webp",
+  },
+  {
+    slug: "englewood",
+    name: "Englewood",
+    county: "Arapahoe County",
+    intro:
+      "Your countertop shop is right here in Englewood. Visit our showroom on West College Avenue for granite, quartz, quartzite and laminate countertops, with fabrication done in our own shop.",
+    detail:
+      "Skip the drive from vendor to vendor. At 2101 W College Ave you can compare samples from many brands in one showroom, see countertops and edge profiles on display, and tour our fabrication facility. We've been in business since 2008 and cut with in-house CNC, on both residential and commercial projects. Builders, contractors, developers and designers are welcome too. No appointment is needed on weekdays, though we recommend one.",
+    nearby: ["denver", "lakewood", "centennial"],
+    image: "/images/projects/project-5.webp",
+    seo: {
+      title: "Countertops in Englewood, CO | Showroom | Denver Countertops",
+      description:
+        "Visit our Englewood showroom to compare countertop samples from many brands and tour our shop. Serving homeowners and builders. (720) 620-1189.",
+    },
   },
   {
     slug: "aurora",

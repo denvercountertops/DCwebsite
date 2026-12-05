@@ -45,6 +45,7 @@ An interesting, easy-to-view site that leads customers to call, request a quote,
 - Build Your Own headline shows $30/sq ft installed, with the $18 fabrication + $12 installation split underneath.
 - Do not claim slabs are in stock. Slabs are bought from vendors.
 - Laminate is a service the business offers.
+- We never subcontract, and most projects take 7–10 business days from template to install (owner approved publishing on this basis).
 - Showroom hours: Monday–Friday 8:00am–4:30pm, Saturday by appointment only, Sunday closed.
 - Showroom visits and shop tours: no appointment needed, but recommended (Saturday is by appointment only).
 - We have remnants and some slabs at the shop. To see natural stone slabs (granite, quartzite, marble, soapstone and so on), recommend an appointment to meet at a vendor's warehouse. Don't word it as granite only. Edge samples, countertops on display, quartz, quartzite and granite samples. Customers can tour the fabrication facility.

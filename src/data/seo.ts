@@ -105,8 +105,8 @@ pageMeta["/service-areas"] = {
 }
 for (const c of cities) {
   pageMeta[`/service-areas/${c.slug}`] = {
-    title: `Countertops in ${c.name}, CO | Granite & Quartz | Denver Countertops`,
-    description: `${c.intro} Free quotes: (720) 620-1189.`,
+    title: c.seo?.title ?? `Countertops in ${c.name}, CO | Granite & Quartz | Denver Countertops`,
+    description: c.seo?.description ?? `${c.intro} Free quotes: (720) 620-1189.`,
     hero: c.image,
   }
 }
