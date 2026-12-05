@@ -61,7 +61,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/contact": {
     title: "Contact Us | Free Countertop Quote | Denver Countertops",
     description:
-      "Get a free countertop quote or visit our showroom at 2101 W College Ave, Englewood, CO. Call (720) 620-1189. Open Mon–Fri 8:30–5, Sat 9–1.",
+      "Get a free countertop quote or visit our showroom at 2101 W College Ave, Englewood, CO. Call (720) 620-1189. Open Mon–Fri 8–4:30, Sat by appointment.",
   },
 }
 

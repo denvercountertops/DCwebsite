@@ -38,13 +38,17 @@ An interesting, easy-to-view site that leads customers to call, request a quote,
 ## Open questions (ask before working on these)
 
 - Do we keep any slabs at the shop, such as clearance pieces and remnants?
-- What are the showroom hours, including Saturday?
 
 ## Decided
 
 - Build Your Own headline shows $30/sq ft installed, with the $18 fabrication + $12 installation split underneath.
 - Do not claim slabs are in stock. Slabs are bought from vendors.
 - Laminate is a service the business offers.
+- Showroom hours: Monday–Friday 8:00am–4:30pm, Saturday by appointment only, Sunday closed.
+- Showroom visits: walk-ins welcome, appointments recommended. Edge samples, countertops on display, quartz, quartzite and granite samples. Customers can tour the fabrication facility.
+- Brands: Cambria, Arizona Tile, Silestone, MSI, Dorado, Daltile, Francini and others.
+- Make the site inviting to contractors, builders, developers and designers.
+- Showroom photos are coming from the owner later (add them to `showroomPhotos` in `src/data/site.ts`).
 
 ## Next ideas (propose a plan first, one at a time)
 

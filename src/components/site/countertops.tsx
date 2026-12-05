@@ -147,7 +147,7 @@ export function EdgeProfiles() {
             </figure>
           ))}
           <Link
-            to="/contact"
+            to="/#showroom"
             className="reveal group flex flex-col justify-between rounded-sm bg-navy-900 p-5 text-white transition-colors hover:bg-navy-800"
           >
             <Store className="size-7" />
@@ -238,8 +238,8 @@ export function MaterialSwatches() {
     <section className="border-t border-stone-200 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Shop by material" title="Many brands. One showroom." align="left">
-            Compare samples side by side instead of driving from vendor to vendor.
+          <SectionHeading eyebrow="Materials" title="Shop by material." align="left">
+            Granite, quartz, quartzite and marble from the industry's best suppliers.
           </SectionHeading>
           <Link
             to="/materials"

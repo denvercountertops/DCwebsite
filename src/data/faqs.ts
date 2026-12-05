@@ -375,7 +375,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
       },
       {
         "q": "Where is your showroom located?",
-        "a": "2101 W College Ave, Englewood, CO. We're open Monday–Friday 8:30am–5pm and Saturday 9am–1pm, closed Sunday."
+        "a": "2101 W College Ave, Englewood, CO. We're open Monday–Friday 8am–4:30pm, Saturday by appointment only, and closed Sunday. Walk-ins are welcome during weekday hours, though we recommend an appointment. You can also tour our fabrication facility."
       },
       {
         "q": "Can I repair a chip, crack, or stain years after installation?",

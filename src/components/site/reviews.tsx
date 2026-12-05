@@ -43,7 +43,7 @@ export function Reviews() {
   )
 }
 
-const partnerLogos = [
+export const partnerLogos = [
   { name: "Cambria", w: 218, h: 52 },
   { name: "Arizona Tile", w: 218, h: 52 },
   { name: "Silestone", w: 218, h: 52 },

@@ -7,8 +7,8 @@ export const business = {
   mapsEmbed: "https://www.google.com/maps?q=2101+W+College+Ave,+Englewood,+CO+80110&output=embed",
   facebook: "https://facebook.com/thedenvercountertops",
   hours: [
-    { days: "Monday – Friday", time: "8:30am – 5:00pm" },
-    { days: "Saturday", time: "9:00am – 1:00pm" },
+    { days: "Monday – Friday", time: "8:00am – 4:30pm" },
+    { days: "Saturday", time: "By appointment only" },
     { days: "Sunday", time: "Closed" },
   ],
 }
@@ -132,6 +132,16 @@ export const materialSwatches = [
   { name: "Quartzite", image: "/images/slabs/platinum.webp", position: "50% 50%", text: "Natural stone as tough as granite, with marble-like veining." },
   { name: "Marble", image: "/images/marble.jpg", position: "50% 50%", text: "Timeless luxury for islands, bars and bathrooms." },
 ]
+
+export const showroomHighlights = [
+  "Quartz, quartzite and granite samples",
+  "Edge profiles",
+  "Countertops on display",
+  "Tours of our fabrication facility",
+]
+
+// Add showroom photos here (files in public/images/showroom/). Nothing shows until the list has photos.
+export const showroomPhotos: { src: string; alt: string }[] = []
 
 export const aboutStory = [
   "Denver Countertops has been proudly providing Colorado with beautiful custom fabricated and installed countertops and more since 2008. Our number one priority is to ensure an excellent customer service experience, combining exceptional stone quality with the outstanding services we provide.",
