@@ -138,7 +138,7 @@ export function QuoteForm({ preset, dark = false }: { preset?: QuotePreset; dark
         <Button
           type="submit"
           disabled={status === "sending"}
-          className="h-12 rounded-sm bg-brand-red px-8 text-xs font-semibold tracking-[0.2em] uppercase text-white hover:bg-brand-red-dark"
+          className="h-12 rounded-sm bg-brand-red px-3 text-xs font-semibold tracking-[0.12em] uppercase sm:px-8 sm:tracking-[0.2em] text-white hover:bg-brand-red-dark"
         >
           {status === "sending" && <Loader2 className="animate-spin" />}
           Request my free quote
