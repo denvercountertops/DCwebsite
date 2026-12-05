@@ -2,6 +2,7 @@ import { Check, Droplets, Home } from "lucide-react"
 import { Link } from "react-router"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { materials } from "@/data/site"
+import { GraniteGallery } from "./granite-gallery"
 import { SectionHeading } from "./section-heading"
 
 export function Materials() {
@@ -60,6 +61,7 @@ export function Materials() {
                   </Link>
                 </dl>
               </div>
+              {m.name === "Granite" && <GraniteGallery />}
             </TabsContent>
           ))}
         </Tabs>

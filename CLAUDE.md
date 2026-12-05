@@ -65,3 +65,7 @@ An interesting, easy-to-view site that leads customers to call, request a quote,
 
 - `npm ci`, `npm run dev`, `npm run build` (output in `dist/`).
 - Tests: `node --test tests/estimate.test.mjs tests/analytics.test.mjs`.
+
+## Photo permissions
+
+- The owner confirmed (2026-12-05) that they have permission to use Arizona Tile granite photos and names. Keep the credit line. Ask before using any other supplier's photos.
