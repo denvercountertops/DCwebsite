@@ -19,7 +19,7 @@ export const cities: City[] = [
       "From Wash Park bungalows to LoDo lofts, we template, fabricate and install custom granite, quartz and quartzite countertops in homes across Denver.",
     detail:
       "Denver kitchens come in every shape — compact galley kitchens in older homes, open-concept remodels, and new builds with oversized islands. Our team measures each one with digital laser templating, so your countertops fit the space you actually have.",
-    areas: ["Cherry Creek", "LoDo", "LoHi", "RiNo", "Wash Park", "Hilltop"],
+    areas: ["Berkeley", "Cherry Creek", "LoDo", "LoHi", "RiNo", "Wash Park", "Hilltop"],
     nearby: ["aurora", "lakewood", "centennial"],
     image: "/images/projects/project-7.webp",
   },

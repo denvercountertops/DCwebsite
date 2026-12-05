@@ -115,7 +115,7 @@ export function Footer() {
             </p>
             <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
               {serviceAreas.map((name) => {
-                const city = cities.find((c) => c.name === name)
+                const city = cities.find((c) => c.name === name || c.areas?.includes(name))
                 return (
                   <li key={name}>
                     {city ? (
