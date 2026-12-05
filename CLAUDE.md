@@ -67,6 +67,11 @@ An interesting, easy-to-view site that leads customers to call, request a quote,
 - `npm ci`, `npm run dev`, `npm run build` (output in `dist/`).
 - Tests: `node --test tests/estimate.test.mjs tests/analytics.test.mjs`.
 
+## Brands carried (owner, 2026-12-05)
+
+- Everything The Stone Collection carries, plus LX Viatera and NuStone quartz, and porcelain or sintered surfaces from Dorado (Infinity), Daltile, Arizona Tile, Dekton and Neolith.
+- Brand lists for the Materials page are in `src/data/brands.ts`.
+
 ## Photo permissions
 
 - The owner confirmed (2026-12-05) that they have permission to use Arizona Tile granite photos and names. Keep the credit line. Ask before using any other supplier's photos.

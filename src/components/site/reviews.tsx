@@ -46,7 +46,7 @@ export function Reviews() {
 export const partnerLogos = [
   { name: "Cambria", w: 218, h: 52, url: "https://www.cambriausa.com/" },
   { name: "Arizona Tile", w: 218, h: 52, url: "https://www.arizonatile.com/" },
-  { name: "Silestone", w: 218, h: 52, url: "https://www.silestone.com/" },
+  { name: "Silestone", w: 218, h: 52, url: "https://www.cosentino.com/usa/silestone/" },
   { name: "MSI", w: 158, h: 66, url: "https://www.msisurfaces.com/" },
   { name: "Dorado", w: 389, h: 129, url: "https://doradosurfaces.com/" },
   { name: "Daltile", w: 1423, h: 291, url: "https://www.daltile.com/" },

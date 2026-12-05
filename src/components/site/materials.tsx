@@ -1,8 +1,10 @@
 import { Check, Droplets, Home } from "lucide-react"
 import { Link } from "react-router"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { otherNaturalStone, otherSurfaces, porcelainBrands, quartzBrands } from "@/data/brands"
 import { materials } from "@/data/site"
 import { GraniteGallery } from "./granite-gallery"
+import { BrandGrid } from "./brand-grid"
 import { SectionHeading } from "./section-heading"
 
 export function Materials() {
@@ -14,7 +16,7 @@ export function Materials() {
         </SectionHeading>
 
         <Tabs defaultValue={materials[0].name} className="reveal mt-12 gap-8">
-          <TabsList className="mx-auto flex h-auto w-full max-w-3xl flex-wrap justify-center gap-1 rounded-sm bg-stone-100 p-1">
+          <TabsList className="mx-auto flex h-auto! w-full max-w-3xl flex-wrap justify-center gap-1 rounded-sm bg-stone-100 p-1">
             {materials.map((m) => (
               <TabsTrigger
                 key={m.name}
@@ -24,6 +26,12 @@ export function Materials() {
                 {m.name}
               </TabsTrigger>
             ))}
+            <TabsTrigger
+              value="Porcelain"
+              className="h-10 flex-none rounded-[3px] px-4 text-xs font-semibold tracking-wider text-navy-900 uppercase data-[state=active]:bg-navy-800 data-[state=active]:text-white sm:px-5"
+            >
+              Porcelain
+            </TabsTrigger>
           </TabsList>
 
           {materials.map((m) => (
@@ -62,9 +70,49 @@ export function Materials() {
                 </dl>
               </div>
               {m.name === "Granite" && <GraniteGallery />}
+              {m.name === "Quartz" && (
+                <BrandGrid
+                  id="quartz-brands"
+                  title="Quartz brands we carry"
+                  intro="Browse each brand's quartz online, then compare samples in our showroom."
+                  action="See quartz"
+                  brands={quartzBrands}
+                />
+              )}
             </TabsContent>
           ))}
+
+          <TabsContent value="Porcelain" className="animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <BrandGrid
+              id="porcelain-brands"
+              title="Porcelain and sintered surfaces"
+              intro="Large-format slabs for countertops, walls, showers, backsplashes and fireplace surrounds."
+              action="See surfaces"
+              brands={porcelainBrands}
+            />
+          </TabsContent>
         </Tabs>
+
+        <div className="reveal mt-16 border-t border-stone-200 pt-6">
+          <BrandGrid
+            id="more-surfaces"
+            title="More surfaces we carry"
+            intro="Specialty stone and glass surfaces."
+            action="See surfaces"
+            brands={otherSurfaces}
+          />
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            More natural stone:{" "}
+            {otherNaturalStone.map((s, i) => (
+              <span key={s.name}>
+                {i > 0 && " · "}
+                <a href={s.slug} target="_blank" rel="noreferrer" className="font-semibold text-navy-800 underline underline-offset-4 hover:text-brand-red">
+                  {s.name}
+                </a>
+              </span>
+            ))}
+          </p>
+        </div>
       </div>
     </section>
   )

@@ -103,7 +103,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
       },
       {
         "q": "Which quartz brands do you work with?",
-        "a": "We work with Cambria, Arizona Tile/Della Terra, Daltile, MSI, Silestone, and several other major quartz manufacturers, so you have options across every price point."
+        "a": "We work with Cambria, Arizona Tile/Della Terra, Daltile, MSI, Silestone, Dorado Surfaces/NuStone, LX Hausys Viatera, Caesarstone, Diresco, Earth Elements and Pure Surfaces, so you have options across every price point."
       },
       {
         "q": "Is quartz more expensive than granite?",
