@@ -3,7 +3,7 @@ import { Link } from "react-router"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { otherNaturalStone, otherSurfaces, porcelainBrands, quartzBrands } from "@/data/brands"
 import { materials } from "@/data/site"
-import { GraniteGallery } from "./granite-gallery"
+import { hasGallery, StoneGallery } from "./stone-gallery"
 import { BrandGrid } from "./brand-grid"
 import { SectionHeading } from "./section-heading"
 
@@ -69,7 +69,7 @@ export function Materials() {
                   </Link>
                 </dl>
               </div>
-              {m.name === "Granite" && <GraniteGallery />}
+              {hasGallery(m.name) && <StoneGallery stone={m.name} />}
               {m.name === "Quartz" && (
                 <BrandGrid
                   id="quartz-brands"

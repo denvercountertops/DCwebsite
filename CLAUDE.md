@@ -74,4 +74,6 @@ An interesting, easy-to-view site that leads customers to call, request a quote,
 
 ## Photo permissions
 
-- The owner confirmed (2026-12-05) that they have permission to use Arizona Tile granite photos and names. Keep the credit line. Ask before using any other supplier's photos.
+- The owner confirmed (2026-12-05) that they have permission to use Arizona Tile granite, quartzite and marble photos and names. Keep the credit line.
+- The owner also confirmed permission for Dorado Surfaces soapstone photos and names. Don't show their slab counts, sizes or arrival dates.
+- Ask before using any other supplier's photos.
