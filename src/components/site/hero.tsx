@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronRight, Phone, Star } from "lucide-react"
+import { ArrowRight, ChevronRight, Phone, PencilRuler, Star } from "lucide-react"
 import { Link } from "react-router"
 import { Button } from "@/components/ui/button"
 import { business } from "@/data/site"
@@ -46,6 +46,18 @@ export function Hero() {
             >
               <Link to="/deals">
                 Browse Clearance Slabs <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="mt-3 flex w-full justify-center sm:w-auto animate-in fade-in slide-in-from-bottom-6 duration-1000 [animation-delay:400ms] [animation-fill-mode:both]">
+            <Button
+              asChild
+              variant="outline"
+              className="h-13 w-full rounded-sm border-white/60 bg-white/5 px-8 text-xs font-semibold tracking-[0.2em] uppercase text-white backdrop-blur hover:bg-white hover:text-ink sm:w-auto"
+            >
+              <Link to="/pricing#sketch">
+                <PencilRuler /> Draw &amp; price your countertops
               </Link>
             </Button>
           </div>
