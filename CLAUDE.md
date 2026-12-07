@@ -6,10 +6,12 @@ Read `HANDOFF.md` first. Where it and this file disagree, this file wins.
 ## The site
 
 - Repository: `denvercountertops/DCwebsite`, branch `main`.
-- Test site: https://denvercountertops123.netlify.app/
-- Netlify publishes automatically from `main`, so anything pushed or merged there goes public.
+- Test site (hosted on Cloudflare Workers, project `dcwebsite`): https://dcwebsite.denvercountertops.workers.dev/
+- Cloudflare rebuilds and publishes automatically from `main` (about 2 minutes), so anything pushed or merged there goes public. It has no credit limit.
+- The old Netlify site (https://denvercountertops123.netlify.app/) is out of credits and no longer updated; ignore it.
+- Cloudflare build settings: build command `npm run build`; deploy command `npx wrangler deploy --assets=./dist --compatibility-date=2026-12-01`; build variables `NODE_VERSION=22` and `URL=https://dcwebsite.denvercountertops.workers.dev`. `wrangler.jsonc` makes unknown addresses show `404.html`.
 - The new site is not live and has no launch date.
-- The test site is hidden from search engines (any `.netlify.app` address; see `scripts/prerender.mjs`). Before launch, make the real domain the primary address in Netlify, redeploy, and check pages no longer say `noindex`.
+- The test site is hidden from search engines (any `.netlify.app`, `.workers.dev` or `.pages.dev` address; see `scripts/prerender.mjs`). Before launch: attach the real domain to the Cloudflare project, set the `URL` build variable to that domain (for example `https://www.denvercounter.com`), redeploy, and check pages no longer say `noindex` and canonical links use the real domain.
 - Work only on this test site. Do not change the current denvercounter.com website, its domain or DNS, or its GoHighLevel account.
 - Use a fresh copy from GitHub, not older local folders or exports.
 
