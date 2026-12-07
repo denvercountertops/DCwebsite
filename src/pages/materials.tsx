@@ -8,7 +8,7 @@ export default function MaterialsPage() {
       <PageHero
         eyebrow="Materials"
         title="Find the right stone for your home."
-        intro="Granite, quartz, quartzite, marble and soapstone countertops — compare samples from many brands at our Englewood showroom."
+        intro="Granite, quartz, quartzite, marble, soapstone and solid surface countertops — compare samples from many brands at our Englewood showroom."
         image="/images/marble.jpg"
         position="30% 50%"
       />

@@ -269,6 +269,13 @@ export function MaterialSwatches() {
             </Link>
           ))}
         </div>
+        <p className="reveal mt-8 rounded-sm bg-stone-50 p-6 leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-navy-900">Also available: solid surface</span> from brands such as Corian,
+          HIMACS and Hanex. We fabricate and install it in-house, and you can see samples in our showroom.{" "}
+          <Link to="/materials#solid-surface" className="font-semibold text-navy-800 underline underline-offset-4 hover:text-brand-red">
+            Learn about solid surface
+          </Link>
+        </p>
       </div>
     </section>
   )

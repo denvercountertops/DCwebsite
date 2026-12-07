@@ -27,6 +27,12 @@ export const porcelainBrands: SurfaceBrand[] = [
   { name: "Nautilo", line: "Nautilo Porcelain", url: stoneCollection("nautilo-porcelain") },
 ]
 
+export const solidSurfaceBrands: SurfaceBrand[] = [
+  { name: "Corian", line: "Corian Solid Surface", url: "https://www.corian.com/en-us/colors/view-all-colors.html" },
+  { name: "LX Hausys", line: "HIMACS Solid Surface", url: "https://www.lxhausys.com/us/products/himacs-solid-surface" },
+  { name: "Hyundai L&C", line: "Hanex Solid Surfaces", url: "https://hyundailncusa.com/hanex-solid-surfaces-colors" },
+]
+
 export const otherSurfaces: SurfaceBrand[] = [
   { name: "Lundhs", line: "Lundhs Real Stone", url: stoneCollection("lundhs-real-stone") },
   { name: "Sicis Vetrite", line: "Large-format glass slabs", url: stoneCollection("sicis-vetrite") },

@@ -5,7 +5,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
     "items": [
       {
         "q": "What countertop materials do you offer?",
-        "a": "Granite, quartz, marble, quartzite, soapstone, laminate, and porcelain slabs/panels — plus a large selection of remnants for smaller projects like vanities and fireplaces."
+        "a": "Granite, quartz, marble, quartzite, soapstone, solid surface, laminate, and porcelain slabs/panels — plus a large selection of remnants for smaller projects like vanities and fireplaces."
       },
       {
         "q": "What's the difference between granite and quartz?",
@@ -29,7 +29,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
       },
       {
         "q": "Do you offer laminate or butcher block countertops?",
-        "a": "Yes, we fabricate and install laminate countertops, along with granite, quartz and quartzite. For butcher block, call us to discuss your project."
+        "a": "Yes, we fabricate and install laminate countertops, along with granite, quartz, quartzite and solid surface. For butcher block, call us to discuss your project."
       },
       {
         "q": "What is porcelain used for — countertops or walls?",

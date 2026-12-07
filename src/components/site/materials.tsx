@@ -1,21 +1,29 @@
 import { Check, Droplets, Home } from "lucide-react"
-import { Link } from "react-router"
+import { useEffect, useState } from "react"
+import { Link, useLocation } from "react-router"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { otherNaturalStone, otherSurfaces, porcelainBrands, quartzBrands } from "@/data/brands"
+import { otherNaturalStone, otherSurfaces, porcelainBrands, quartzBrands, solidSurfaceBrands } from "@/data/brands"
 import { materials } from "@/data/site"
 import { hasGallery, StoneGallery } from "./stone-gallery"
 import { BrandGrid } from "./brand-grid"
 import { SectionHeading } from "./section-heading"
 
 export function Materials() {
+  const { hash } = useLocation()
+  const [tab, setTab] = useState(materials[0].name)
+  // Lets other pages link straight to the solid surface tab.
+  useEffect(() => {
+    if (hash === "#solid-surface") setTab("Solid surface")
+  }, [hash])
+
   return (
     <section id="materials" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading eyebrow="Material guide" title="Granite, quartz, or something else?">
-          Every stone has its strengths. Compare them side by side — then come compare samples in our showroom.
+          Every material has its strengths. Compare them side by side — then come compare samples in our showroom.
         </SectionHeading>
 
-        <Tabs defaultValue={materials[0].name} className="reveal mt-12 gap-8">
+        <Tabs id="solid-surface" value={tab} onValueChange={setTab} className="reveal mt-12 scroll-mt-28 gap-8">
           <TabsList className="mx-auto flex h-auto! w-full max-w-3xl flex-wrap justify-center gap-1 rounded-sm bg-stone-100 p-1">
             {materials.map((m) => (
               <TabsTrigger
@@ -70,6 +78,15 @@ export function Materials() {
                 </dl>
               </div>
               {hasGallery(m.name) && <StoneGallery stone={m.name} />}
+              {m.name === "Solid surface" && (
+                <BrandGrid
+                  id="solid-surface-brands"
+                  title="Solid surface brands"
+                  intro="Browse each brand's colors online, then see solid surface samples in our showroom."
+                  action="See colors"
+                  brands={solidSurfaceBrands}
+                />
+              )}
               {m.name === "Quartz" && (
                 <BrandGrid
                   id="quartz-brands"

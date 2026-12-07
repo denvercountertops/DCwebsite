@@ -8,9 +8,9 @@ const ssrDir = join(root, "dist-ssr")
 
 // Netlify sets URL to the site's primary address (the custom domain once one is connected).
 const site = (process.env.SITE_URL || process.env.URL || "https://www.denvercounter.com").replace(/\/$/, "")
-// The netlify.app address is the test site: keep it out of search engines. This lifts itself
+// The netlify.app / workers.dev addresses are the test site: keep them out of search engines. This lifts itself
 // once a real domain is the site's primary address.
-const testSite = new URL(site).hostname.endsWith(".netlify.app")
+const testSite = [".netlify.app", ".workers.dev", ".pages.dev"].some((host) => new URL(site).hostname.endsWith(host))
 
 const { render, pageMeta, notFoundMeta, faqs } = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href)
 const template = readFileSync(join(dist, "index.html"), "utf8")

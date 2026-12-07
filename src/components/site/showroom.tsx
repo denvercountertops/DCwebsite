@@ -2,7 +2,7 @@ import { Check, MapPin, Phone } from "lucide-react"
 import { Link } from "react-router"
 import { Button } from "@/components/ui/button"
 import { business, showroomHighlights, showroomPhotos } from "@/data/site"
-import { partnerLogos } from "./reviews"
+import { allPartners, PartnerMark } from "./reviews"
 import { SectionHeading } from "./section-heading"
 
 export function Showroom() {
@@ -33,10 +33,10 @@ export function Showroom() {
             <div className="reveal mt-10 border-t border-stone-200 pt-8">
               <p className="eyebrow text-muted-foreground">Brands include</p>
               <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-4">
-                {partnerLogos.map((p) => (
+                {allPartners.map((p) => (
                   <li key={p.name} className="flex justify-center">
                     <a href={p.url} target="_blank" rel="noreferrer" aria-label={`${p.name} website (opens in a new tab)`} className="flex min-h-11 items-center rounded-sm transition-opacity hover:opacity-70">
-                      <img src={p.src} alt={p.name} width={p.w} height={p.h} loading="lazy" className="h-9 w-auto max-w-full object-contain" />
+                      <PartnerMark partner={p} alt={p.name} height="h-9" />
                     </a>
                   </li>
                 ))}

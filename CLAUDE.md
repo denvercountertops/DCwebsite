@@ -73,9 +73,11 @@ An interesting, easy-to-view site that leads customers to call, request a quote,
 
 - Everything The Stone Collection carries, plus LX Viatera and NuStone quartz, and porcelain or sintered surfaces from Dorado (Infinity), Daltile, Arizona Tile, Dekton and Neolith.
 - Brand lists for the Materials page are in `src/data/brands.ts`.
+- Solid surface (owner, 2026-12-05): Corian, HIMACS (LX Hausys) and Hanex (the owner mentioned ESI). Owner confirmed: fabricated and installed from our own shop, with samples in the showroom.
 
 ## Photo permissions
 
 - The owner confirmed (2026-12-05) that they have permission to use Arizona Tile granite, quartzite and marble photos and names. Keep the credit line.
 - The owner also confirmed permission for Dorado Surfaces soapstone photos and names. Don't show their slab counts, sizes or arrival dates.
 - Ask before using any other supplier's photos.
+- Brand logos: the owner asked (2026-12-05) for logos downloaded from the suppliers' sites; files are in `public/images/brands/`.

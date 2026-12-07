@@ -134,7 +134,7 @@ export const materialSwatches = [
 ]
 
 export const showroomHighlights = [
-  "Quartz, quartzite and granite samples",
+  "Quartz, quartzite, granite and solid surface samples",
   "Edge profiles",
   "Countertops on display",
   "Tours of our fabrication facility",
@@ -406,6 +406,14 @@ export const materials = [
     good: ["Never needs sealing", "Non-porous", "Develops a lived-in patina"],
     care: "Mineral oil optional to deepen color.",
     bestFor: "Farmhouse and traditional kitchens",
+  },
+  {
+    name: "Solid surface",
+    summary:
+      "A man-made, non-porous surface, from brands such as Corian, HIMACS and Hanex. Pieces can be joined so the seams are hard to see. We fabricate and install it from our own shop.",
+    good: ["Never needs sealing", "Non-porous", "Inconspicuous seams", "Light damage can often be sanded out"],
+    care: "Soap and water. Use hot pads or trivets for heat, and cut on a cutting board.",
+    bestFor: "Kitchens, bathroom vanities and commercial counters",
   },
 ]
 
