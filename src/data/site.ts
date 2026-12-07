@@ -245,9 +245,9 @@ export const pricingPrograms = [
   {
     name: "Build Your Own",
     tag: "Most flexible",
-    price: "Starting at $30/sq ft.",
+    price: "Starting at $18/sq ft.",
     unit: "",
-    priceDetail: "Installed: $18/sq ft fabrication + $12/sq ft installation.",
+    priceDetail: "Fabrication only. Add installation for $12/sq ft ($30/sq ft installed).",
     description:
       "Pick from our full list of services — Standard or Premium — and design your project your way, whether it's a kitchen, bathroom, or anything else. Works with early payment at the start of the project.",
     features: [

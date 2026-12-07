@@ -42,7 +42,7 @@ An interesting, easy-to-view site that leads customers to call, request a quote,
 
 ## Decided
 
-- Build Your Own headline shows $30/sq ft installed, with the $18 fabrication + $12 installation split underneath.
+- Build Your Own headline shows "Starting at $18/sq ft" (fabrication only, owner 2026-12-06: some customers want only fabrication), with installation at +$12/sq ft ($30 installed) underneath. The estimator still adds both ($30).
 - Do not claim slabs are in stock. Slabs are bought from vendors.
 - Laminate is a service the business offers.
 - We never subcontract, and most projects take 7–10 business days from template to install (owner approved publishing on this basis).

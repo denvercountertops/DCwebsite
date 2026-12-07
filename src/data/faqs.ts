@@ -256,11 +256,11 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
     "items": [
       {
         "q": "How much do countertops cost?",
-        "a": "Pricing depends on material, edge profile, and cutouts, but our Standard program starts around $42 per square foot fully installed (material not included). Ask about our Build Your Own program starting at $30/sq ft installed ($18 fabrication + $12 installation)."
+        "a": "Pricing depends on material, edge profile, and cutouts, but our Standard program starts around $42 per square foot fully installed (material not included). Ask about our Build Your Own program starting at $18/sq ft for fabrication only ($30/sq ft with installation: $18 fabrication + $12 installation)."
       },
       {
         "q": "What's the difference between your pricing programs?",
-        "a": "Build Your Own (BYO) lets you pick individual services à la carte starting at $30/sq ft installed ($18 fabrication + $12 installation), plus an optional $250 template appointment. Customers who are certain of their dimensions may decline the appointment and supply their own measurements. Free on-site template is included with Standard Service only; DC Value uses a curated set of 10 popular colors for straightforward, budget-friendly pricing; Standard is full-service with any supplier's material, starting at $42/sq ft. Trade & Volume offers special pricing for contractors, designers, developers, and other fabricators with volume work. Contact us to discuss your project scope and expected volume."
+        "a": "Build Your Own (BYO) lets you pick individual services à la carte starting at $18/sq ft for fabrication only ($30/sq ft with installation: $18 fabrication + $12 installation), plus an optional $250 template appointment. Customers who are certain of their dimensions may decline the appointment and supply their own measurements. Free on-site template is included with Standard Service only; DC Value uses a curated set of 10 popular colors for straightforward, budget-friendly pricing; Standard is full-service with any supplier's material, starting at $42/sq ft. Trade & Volume offers special pricing for contractors, designers, developers, and other fabricators with volume work. Contact us to discuss your project scope and expected volume."
       },
       {
         "q": "Is the material included in your pricing?",
