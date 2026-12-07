@@ -2,7 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from "react"
 import { Minus, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { STANDARD_RATE } from "@/data/site"
-import { ADD_ONS, BYO_RATE, EMPTY_ADD_ONS, CUSTOMER_DIMENSIONS_NOTE, MATERIAL_PRICE_NOTE, calculateEstimate, usd, type AddOnId, type AddOnQuantities, type EstimateProgram } from "@/lib/estimate"
+import { ADD_ONS, FABRICATION_RATE, INSTALLATION_RATE, EMPTY_ADD_ONS, CUSTOMER_DIMENSIONS_NOTE, MATERIAL_PRICE_NOTE, calculateEstimate, usd, type AddOnId, type AddOnQuantities, type EstimateProgram } from "@/lib/estimate"
 import { trackEvent } from "@/lib/analytics"
 import { cn } from "@/lib/utils"
 
@@ -11,6 +11,8 @@ type EstimateContextValue = {
   quantities: AddOnQuantities
   includeTemplate: boolean
   setIncludeTemplate: (selected: boolean) => void
+  includeInstallation: boolean
+  setIncludeInstallation: (selected: boolean) => void
   selectProgram: (program: EstimateProgram, tool: string) => void
   setQuantity: (id: AddOnId, value: number) => void
 }
@@ -20,11 +22,14 @@ export function EstimateProvider({ children }: { children: ReactNode }) {
   const [program, setProgram] = useState<EstimateProgram>("standard")
   const [quantities, setQuantities] = useState<AddOnQuantities>({ ...EMPTY_ADD_ONS })
   const [includeTemplate, setIncludeTemplate] = useState(true)
+  const [includeInstallation, setIncludeInstallation] = useState(true)
   return <EstimateContext.Provider value={{
     program,
     quantities,
     includeTemplate,
     setIncludeTemplate,
+    includeInstallation,
+    setIncludeInstallation,
     selectProgram: (next, tool) => {
       setProgram(next)
       trackEvent("estimate_program_selected", { program: next === "standard" ? "Standard" : "Build Your Own", tool })
@@ -59,18 +64,22 @@ export function ProgramSelector({ tool }: { tool: string }) {
       }}
       tabIndex={program === value ? 0 : -1}
       className={cn("min-h-11 rounded-[3px] px-2 py-2 text-xs font-semibold tracking-wider uppercase transition-colors", program === value ? "bg-navy-800 text-white shadow" : "text-navy-900 hover:bg-white")}
-    >{value === "standard" ? `Standard · $${STANDARD_RATE}/sf` : `Build Your Own · $${BYO_RATE}/sf`}</button>)}
+    >{value === "standard" ? `Standard · $${STANDARD_RATE}/sf` : `Build Your Own · from $${FABRICATION_RATE}/sf`}</button>)}
   </div>
 }
 
 export function AddOnOptions({ tool }: { tool: string }) {
-  const { program, quantities, setQuantity, includeTemplate, setIncludeTemplate } = useEstimate()
+  const { program, quantities, setQuantity, includeTemplate, setIncludeTemplate, includeInstallation, setIncludeInstallation } = useEstimate()
   if (program !== "byo") return null
   return <fieldset className="mt-6 divide-y divide-stone-200 border-y border-stone-200 animate-in fade-in slide-in-from-top-2">
     <legend className="sr-only">Build Your Own add-ons</legend>
     <label className="flex items-center justify-between gap-4 py-3 text-sm font-medium text-navy-900">
       <span>Template appointment<span className="block text-xs font-normal text-muted-foreground">$250 · Optional</span><span className="mt-1 block text-xs font-normal text-muted-foreground">You may decline this appointment if you are certain of your dimensions and will supply them yourself. {CUSTOMER_DIMENSIONS_NOTE}</span></span>
       <input type="checkbox" checked={includeTemplate} onChange={(event) => setIncludeTemplate(event.currentTarget.checked)} aria-label="Template appointment: $250, optional" className="size-4 shrink-0 accent-navy-800" />
+    </label>
+    <label className="flex items-center justify-between gap-4 py-3 text-sm font-medium text-navy-900">
+      <span>Installation<span className="block text-xs font-normal text-muted-foreground">${INSTALLATION_RATE}/sq ft · Uncheck if you only need fabrication</span></span>
+      <input type="checkbox" checked={includeInstallation} onChange={(event) => setIncludeInstallation(event.currentTarget.checked)} aria-label="Installation: $12 per square foot, uncheck for fabrication only" className="size-4 shrink-0 accent-navy-800" />
     </label>
     {ADD_ONS.map((item) => <div key={item.id} className="flex items-center justify-between gap-4 py-3">
       <div>
@@ -99,8 +108,8 @@ export function EstimateNotes({ className }: { className: string }) {
 }
 
 export function EstimateBreakdown({ sqft }: { sqft: number }) {
-  const { program, quantities, includeTemplate } = useEstimate()
-  const estimate = calculateEstimate(sqft, program, quantities, includeTemplate)
+  const { program, quantities, includeTemplate, includeInstallation } = useEstimate()
+  const estimate = calculateEstimate(sqft, program, quantities, includeTemplate, includeInstallation)
   return <dl className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 text-sm text-white/75 tabular-nums">
     <dt>{sqft} sq ft × {usd(estimate.rate)}/sq ft</dt><dd>{usd(estimate.labor)}</dd>
     {estimate.extras.map((item) => <div className="contents" key={item.label}><dt>{item.label}</dt><dd>{usd(item.amount)}</dd></div>)}

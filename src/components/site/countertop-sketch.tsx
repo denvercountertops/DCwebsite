@@ -392,7 +392,7 @@ type Gesture =
 
 export function CountertopSketch() {
   const { openQuote } = useQuote()
-  const { program, quantities, includeTemplate } = useEstimate()
+  const { program, quantities, includeTemplate, includeInstallation } = useEstimate()
   const [pieces, setPieces] = useState<Piece[]>([])
   const [history, setHistory] = useState<Piece[][]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -446,7 +446,7 @@ export function CountertopSketch() {
   // Adds the rounded amounts, so the numbers customers see always add up.
   const sqft = Math.round((counterSqft + splashSqft) * 10) / 10
   const sharedSplashSqIn = runs.reduce((sum, r) => sum + (r.end - r.start) * r.height, 0) - splashSqIn
-  const { total } = calculateEstimate(sqft, program, quantities, includeTemplate)
+  const { total } = calculateEstimate(sqft, program, quantities, includeTemplate, includeInstallation)
   const shared = overlaps(pieces)
   const selected = pieces.find((p) => p.id === selectedId)
   const dimensions = placeDimensions(pieces, px(LABEL_ROOM), px(48))
@@ -717,7 +717,7 @@ export function CountertopSketch() {
         : "")
     openQuote({
       title: "Get my exact price",
-      message: `Countertop sketch (across x down): ${list}.${corner} ${estimateSummary(sqft, program, quantities, includeTemplate)}`,
+      message: `Countertop sketch (across x down): ${list}.${corner} ${estimateSummary(sqft, program, quantities, includeTemplate, includeInstallation)}`,
     })
   }
 
@@ -1094,7 +1094,7 @@ export function CountertopSketch() {
 
           <div className="flex flex-col gap-4">
             <p className="text-xs leading-relaxed text-white/75">
-              {estimateDisclaimer(program, includeTemplate)}
+              {estimateDisclaimer(program, includeTemplate, includeInstallation)}
             </p>
             <EstimateNotes className="text-xs leading-relaxed text-white/75" />
             <Button

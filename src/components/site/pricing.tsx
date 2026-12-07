@@ -15,9 +15,9 @@ import { trackEvent } from "@/lib/analytics"
 
 function Estimator() {
   const { openQuote } = useQuote()
-  const { program, quantities, includeTemplate } = useEstimate()
+  const { program, quantities, includeTemplate, includeInstallation } = useEstimate()
   const [sqft, setSqft] = useState(45)
-  const { total } = calculateEstimate(sqft, program, quantities, includeTemplate)
+  const { total } = calculateEstimate(sqft, program, quantities, includeTemplate, includeInstallation)
 
   return (
     <div className="reveal grid overflow-hidden rounded-sm border border-stone-200 bg-white lg:grid-cols-[1.2fr_1fr]">
@@ -65,7 +65,7 @@ function Estimator() {
               </>
             ) : (
               <>
-                <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> $18/sf fabrication + $12/sf installation</li>
+                <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> {includeInstallation ? "$18/sf fabrication + $12/sf installation" : "$18/sf fabrication only. Installation not included"}</li>
                 <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> {includeTemplate ? "Includes selected $250 template appointment" : "Template declined — customer supplies dimensions"}</li>
                 <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-white" /> Paid at the start of the project</li>
               </>
@@ -74,13 +74,13 @@ function Estimator() {
         </div>
         <div className="flex flex-col gap-4">
           <p className="text-xs leading-relaxed text-white/55">
-            {estimateDisclaimer(program, includeTemplate)}
+            {estimateDisclaimer(program, includeTemplate, includeInstallation)}
           </p>
           <EstimateNotes className="text-xs leading-relaxed text-white/55" />
           <Button
             onClick={() => {
               trackEvent("exact_price_clicked", { tool: "ballpark", program })
-              openQuote({ title: "Get my exact price", message: `Estimator: ${estimateSummary(sqft, program, quantities, includeTemplate)}` })
+              openQuote({ title: "Get my exact price", message: `Estimator: ${estimateSummary(sqft, program, quantities, includeTemplate, includeInstallation)}` })
             }}
             className="h-12 rounded-sm bg-brand-red text-xs font-semibold tracking-[0.2em] uppercase hover:bg-brand-red-dark"
           >

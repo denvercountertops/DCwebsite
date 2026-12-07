@@ -2,6 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { calculateEstimate, estimateSummary, estimateDisclaimer, EMPTY_ADD_ONS } from '../src/lib/estimate.ts'
 
+test('Build Your Own fabrication only drops the installation rate', () => {
+  assert.equal(calculateEstimate(45, 'byo', EMPTY_ADD_ONS, false, false).total, 810)
+  assert.equal(calculateEstimate(45, 'byo', EMPTY_ADD_ONS, false, true).total, 1350)
+  assert.equal(calculateEstimate(45, 'standard', EMPTY_ADD_ONS, false, false).total, 1890)
+  assert.match(estimateSummary(45, 'byo', EMPTY_ADD_ONS, false, false), /Fabrication only; installation not included/)
+  assert.match(estimateDisclaimer('byo', true, false), /\(fabrication only\)/)
+})
+
 test('declining the template removes exactly $250 without removing selected services', () => {
   const quantities = { ...EMPTY_ADD_ONS, undermount: 1, attachment: 1 }
   const selected = calculateEstimate(45, 'byo', quantities, true)
