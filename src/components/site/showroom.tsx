@@ -108,7 +108,7 @@ export function Showroom() {
               variant="outline"
               className="h-12 rounded-sm border-navy-800/30 px-4 text-xs font-semibold tracking-[0.18em] text-navy-800 uppercase"
             >
-              <Link to="/pricing">See trade pricing</Link>
+              <Link to="/contractors">See contractor programs</Link>
             </Button>
           </div>
         </div>

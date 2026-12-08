@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Check, Plus } from "lucide-react"
+import { Link } from "react-router"
 import { business, pricingPrograms } from "@/data/site"
 import { cn } from "@/lib/utils"
 
@@ -92,6 +93,11 @@ export function PricingAccordion() {
                         <a href={business.phoneHref} className="mt-6 inline-flex min-h-11 items-center justify-center rounded-sm bg-brand-red px-5 py-3 text-sm font-semibold text-white hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                           {program.contactLabel}
                         </a>
+                      )}
+                      {program.moreLink && (
+                        <Link to={program.moreLink.to} className="mt-3 flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4 hover:text-white/80">
+                          {program.moreLink.label}
+                        </Link>
                       )}
                     </div>
                   </div>

@@ -58,6 +58,12 @@ export const pageMeta: Record<string, PageMeta> = {
       "Answers to 80+ countertop questions: materials, sinks, edge profiles, pricing, our process, installation, care and more.",
     hero: "/images/gallery/kitchen-5.webp",
   },
+  "/contractors": {
+    title: "For Contractors | Partner Programs | Denver Countertops",
+    description:
+      "Partner programs for contractors, builders, developers, designers and remodelers: referrals, volume pricing and private label fabrication. Apply online or call (720) 620-1189.",
+    hero: "/images/gallery/kitchen-4.webp",
+  },
   "/contact": {
     title: "Contact Us | Free Countertop Quote | Denver Countertops",
     description:

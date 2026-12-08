@@ -37,6 +37,7 @@ export const navLinks: NavItem[] = [
     to: "/about",
     children: [
       { label: "About Us", to: "/about", note: "Family owned since 2008" },
+      { label: "For Contractors", to: "/contractors", note: "Partner programs for the trade" },
       { label: "Service Areas", to: "/service-areas", note: "Denver metro & Front Range" },
       { label: "Blog", to: "/blog", note: "Countertop & remodeling tips" },
       { label: "FAQ", to: "/faq", note: "80+ answers" },
@@ -307,6 +308,7 @@ export const pricingPrograms = [
       "Special pricing for volume work",
     ],
     contactLabel: "Call for volume pricing",
+    moreLink: { label: "See contractor programs", to: "/contractors" },
   },
 ]
 
