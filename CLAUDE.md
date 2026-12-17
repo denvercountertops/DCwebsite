@@ -17,7 +17,7 @@ Read `HANDOFF.md` first. Where it and this file disagree, this file wins.
 
 ## Business facts
 
-- Denver Countertops, 2101 W College Ave, Englewood, CO 80110. Phone (720) 620-1189. Since 2008.
+- Denver Countertops, 2101 W College Ave, Englewood, CO 80110. Phone (720) 645-0151. Since 2008.
 - Granite, quartz, quartzite and laminate fabrication and installation, residential and commercial, with in-house CNC.
 
 ## Goal

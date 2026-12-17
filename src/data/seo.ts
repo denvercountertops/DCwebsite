@@ -7,7 +7,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/": {
     title: "Denver Countertops | Granite & Quartz Countertops in Denver, CO",
     description:
-      "Custom granite, quartz and quartzite countertops — laser templated, CNC fabricated and installed in-house in 7–10 days. Family owned since 2008. Free quotes: (720) 620-1189.",
+      "Custom granite, quartz and quartzite countertops — laser templated, CNC fabricated and installed in-house in 7–10 days. Family owned since 2008. Free quotes: (720) 645-0151.",
     hero: "/images/gallery/kitchen-2.webp",
   },
   "/countertops": {
@@ -61,7 +61,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/contact": {
     title: "Contact Us | Free Countertop Quote | Denver Countertops",
     description:
-      "Get a free countertop quote or visit our showroom at 2101 W College Ave, Englewood, CO. Call (720) 620-1189. Open Mon–Fri 8–4:30, Sat by appointment.",
+      "Get a free countertop quote or visit our showroom at 2101 W College Ave, Englewood, CO. Call (720) 645-0151. Open Mon–Fri 8–4:30, Sat by appointment.",
   },
 }
 
@@ -80,7 +80,7 @@ pageMeta["/deals"] = {
 pageMeta["/deals/remnants"] = {
   title: "Granite & Quartz Remnants | Denver Countertops",
   description:
-    "Discounted granite, quartz and quartzite remnants for vanities, fireplaces, bar tops and small projects. Call (720) 620-1189 for today's remnant list.",
+    "Discounted granite, quartz and quartzite remnants for vanities, fireplaces, bar tops and small projects. Call (720) 645-0151 for today's remnant list.",
   hero: "/images/slabs/whisper-white.webp",
 }
 
@@ -106,7 +106,7 @@ pageMeta["/service-areas"] = {
 for (const c of cities) {
   pageMeta[`/service-areas/${c.slug}`] = {
     title: c.seo?.title ?? `Countertops in ${c.name}, CO | Granite & Quartz | Denver Countertops`,
-    description: c.seo?.description ?? `${c.intro} Free quotes: (720) 620-1189.`,
+    description: c.seo?.description ?? `${c.intro} Free quotes: (720) 645-0151.`,
     hero: c.image,
   }
 }

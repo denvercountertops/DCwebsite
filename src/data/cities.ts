@@ -36,7 +36,7 @@ export const cities: City[] = [
     seo: {
       title: "Countertops in Englewood, CO | Showroom | Denver Countertops",
       description:
-        "Visit our Englewood showroom to compare countertop samples from many brands and tour our shop. Serving homeowners and builders. (720) 620-1189.",
+        "Visit our Englewood showroom to compare countertop samples from many brands and tour our shop. Serving homeowners and builders. (720) 645-0151.",
     },
   },
   {

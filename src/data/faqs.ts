@@ -383,7 +383,7 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
       },
       {
         "q": "How do I get started?",
-        "a": "Call us at (720) 620-1189 or submit a quote request online for a free consultation — we'll schedule your template appointment and walk you through material options from there."
+        "a": "Call us at (720) 645-0151 or submit a quote request online for a free consultation — we'll schedule your template appointment and walk you through material options from there."
       }
     ]
   }

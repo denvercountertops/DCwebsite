@@ -1,4 +1,4 @@
-import { Clock, MapPin, Phone } from "lucide-react"
+import { Clock, MapPin, Phone, MessageSquare } from "lucide-react"
 import { Link } from "react-router"
 import { useQuote } from "./quote-context"
 import { cities } from "@/data/cities"
@@ -143,9 +143,12 @@ export function Footer() {
 export function MobileCtaBar() {
   const { openQuote } = useQuote()
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-px border-t border-white/10 bg-navy-950 pb-[env(safe-area-inset-bottom)] sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-px border-t border-white/10 bg-navy-950 pb-[env(safe-area-inset-bottom)] sm:hidden">
       <a href={business.phoneHref} className="flex h-14 items-center justify-center gap-2 text-xs font-semibold tracking-[0.16em] text-white uppercase">
         <Phone className="size-4" /> Call now
+      </a>
+      <a href={business.smsHref} className="flex h-14 items-center justify-center gap-2 border-l border-white/10 text-xs font-semibold tracking-[0.16em] text-white uppercase">
+        <MessageSquare className="size-4" /> Text
       </a>
       <button onClick={() => openQuote()} className="flex h-14 items-center justify-center bg-brand-red text-xs font-semibold tracking-[0.16em] text-white uppercase">
         Free quote

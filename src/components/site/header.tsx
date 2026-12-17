@@ -37,15 +37,15 @@ export function Header() {
       >
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-6 text-[0.72rem] tracking-wide">
           <ul className="flex items-center gap-6">
-            {trustPoints.map((t) => (
-              <li key={t} className="flex items-center gap-2">
+            {trustPoints.map((t, i) => (
+              <li key={t} className={cn("flex items-center gap-2", i >= 2 && "hidden xl:flex")}>
                 <span className="size-1 rounded-full bg-brand-red" />
                 {t}
               </li>
             ))}
           </ul>
-          <a href={business.phoneHref} className="flex items-center gap-2 font-semibold text-white hover:text-white/80">
-            <Phone className="size-3.5" /> {business.phone}
+          <a href={business.phoneHref} className="flex shrink-0 items-center gap-2 rounded-sm bg-brand-red whitespace-nowrap px-3 py-1 text-base font-bold tracking-wide text-white transition-colors hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <Phone className="size-4" /> Call or text {business.phone}
           </a>
         </div>
       </div>

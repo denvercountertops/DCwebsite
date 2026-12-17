@@ -1,7 +1,8 @@
 export const business = {
   name: "Denver Countertops",
-  phone: "(720) 620-1189",
-  phoneHref: "tel:+17206201189",
+  phone: "(720) 645-0151",
+  phoneHref: "tel:+17206450151",
+  smsHref: "sms:+17206450151",
   address: "2101 W College Ave, Englewood, CO 80110",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=2101+W+College+Ave+Englewood+CO+80110",
   mapsEmbed: "https://www.google.com/maps?q=2101+W+College+Ave,+Englewood,+CO+80110&output=embed",
