@@ -138,6 +138,83 @@ export const cities: City[] = [
     nearby: ["centennial", "aurora", "denver"],
     image: "/images/projects/project-10.webp",
   },
+  {
+    slug: "golden",
+    name: "Golden",
+    county: "Jefferson County",
+    intro:
+      "Custom granite, quartz and quartzite countertops for Golden homes in the foothills west of Denver, fabricated and installed by our own team.",
+    detail:
+      "We measure your kitchen with digital laser templating, cut your countertops on our CNC machines and install them with our own crew. We never subcontract, so one team handles your project from template to install.",
+    nearby: ["lakewood", "arvada", "boulder"],
+    image: "/images/projects/project-2.webp",
+  },
+  {
+    slug: "longmont",
+    name: "Longmont",
+    county: "Boulder & Weld Counties",
+    intro:
+      "Kitchen, island and vanity countertops for Longmont homes north of Boulder, templated, fabricated and installed in-house.",
+    detail:
+      "Choose granite, quartz, quartzite, marble or solid surface, pick your edge profile and sink, and our team takes it from there. Start with our online sketch tool for a ballpark labor estimate, then call us for an exact quote.",
+    nearby: ["boulder", "loveland", "broomfield"],
+    image: "/images/projects/project-11.webp",
+  },
+  {
+    slug: "loveland",
+    name: "Loveland",
+    county: "Larimer County",
+    intro:
+      "Custom countertops for Loveland homes in Northern Colorado, from kitchens and islands to bathroom vanities.",
+    detail:
+      "Loveland homeowners get the same in-house process as our metro customers: digital laser templating at your home, CNC fabrication in our shop and installation by our own crew.",
+    nearby: ["fort-collins", "longmont", "greeley"],
+    image: "/images/projects/project-8.webp",
+  },
+  {
+    slug: "fort-collins",
+    name: "Fort Collins",
+    county: "Larimer County",
+    intro:
+      "Granite, quartz and quartzite countertops for Fort Collins homes in Northern Colorado, fabricated and installed by our own team.",
+    detail:
+      "From kitchen updates to full remodels, you work directly with our team at every step. We never subcontract, so the people who measure your kitchen are the same team that cuts and installs your countertops.",
+    nearby: ["loveland", "greeley", "longmont"],
+    image: "/images/projects/project-3.webp",
+  },
+  {
+    slug: "greeley",
+    name: "Greeley",
+    county: "Weld County",
+    intro:
+      "Custom kitchen, island and vanity countertops for Greeley homes in Northern Colorado, templated, fabricated and installed in-house.",
+    detail:
+      "We work with homeowners, builders and contractors alike. Compare our pricing programs online, sketch your project for a ballpark labor estimate, and call us for an exact quote.",
+    nearby: ["loveland", "fort-collins", "longmont"],
+    image: "/images/projects/project-1.webp",
+  },
+  {
+    slug: "colorado-springs",
+    name: "Colorado Springs",
+    county: "El Paso County",
+    intro:
+      "Custom granite, quartz and quartzite countertops for Colorado Springs homes south of Denver along I-25, fabricated and installed by our own team.",
+    detail:
+      "Colorado Springs homeowners get the same in-house process as our metro customers: digital laser templating at your home, CNC fabrication in our shop and installation by our own crew.",
+    nearby: ["castle-rock", "pueblo", "centennial"],
+    image: "/images/projects/project-6.webp",
+  },
+  {
+    slug: "pueblo",
+    name: "Pueblo",
+    county: "Pueblo County",
+    intro:
+      "Kitchen, island and vanity countertops for Pueblo homes in Southern Colorado, templated, fabricated and installed in-house.",
+    detail:
+      "Choose from granite, quartz, quartzite, marble and more, then let one team handle the whole job. We never subcontract, from the first measurement to the final installation.",
+    nearby: ["colorado-springs", "castle-rock", "centennial"],
+    image: "/images/projects/project-9.webp",
+  },
 ]
 
 export const cityBySlug = (slug?: string) => cities.find((c) => c.slug === slug)
