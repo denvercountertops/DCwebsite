@@ -10,7 +10,6 @@ import { BlogIndexPage, BlogPostPage } from "@/pages/blog"
 import RemnantsPage from "@/pages/remnants"
 import { CityPage, ServiceAreasPage } from "@/pages/service-areas"
 import ContactPage from "@/pages/contact"
-import ContractorsPage from "@/pages/contractors"
 import CountertopsPage from "@/pages/countertops"
 import DealsPage from "@/pages/deals"
 import FaqPage from "@/pages/faq"
@@ -60,7 +59,6 @@ export default function App() {
           <Route path="/our-work" element={<OurWorkPage />} />
           <Route path="/materials" element={<MaterialsPage />} />
           <Route path="/faq" element={<FaqPage />} />
-          <Route path="/contractors" element={<ContractorsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

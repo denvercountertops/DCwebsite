@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { Link } from "react-router"
 import { Calculator, Check } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -141,11 +140,6 @@ export function Pricing({ expandable = false }: { expandable?: boolean }) {
                 <a href={business.phoneHref} className="mt-6 inline-flex min-h-11 items-center justify-center rounded-sm bg-brand-red px-3 py-3 text-center text-sm font-semibold text-white hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red">
                   {p.contactLabel}
                 </a>
-              )}
-              {p.moreLink && (
-                <Link to={p.moreLink.to} className="mt-3 inline-flex min-h-11 items-center justify-center text-sm font-semibold text-navy-800 underline underline-offset-4 hover:text-brand-red">
-                  {p.moreLink.label}
-                </Link>
               )}
               </div>
             </article>
